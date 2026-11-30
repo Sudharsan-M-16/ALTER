@@ -1,0 +1,28 @@
+# Project handoff · 30 November 2026
+
+Resume with docs/OPERATOR-HANDOFF.md. Collect genuine pilot relevance feedback and independent human labels/timings first. The proposed five-method ranking comparison is documented there for future research. The pilot and frozen benchmark remain in place.
+
+## Latest pilot and release work
+
+The owner's daily personal AI research pilot is ACTIVE in the local runtime. First run fca4ae8e67d9418e9f3ec882a31a4b1a established a real baseline with five abstract-based findings. Daily scheduling uses local server uptime and latest-due catch-up. Next due 1 December 2026 at 16:13 IST. The read-only arXiv grant expires 30 December at 16:13 IST. The first release used a 30-day grant and one recent 40-entry arXiv category window. No labs, GitHub repositories, paid or cloud inference are part of the standing pilot. Check the run, draft and Markdown in research/experiments/personal-pilot-001/. To restart from Fedora, use the README web command with config/local-model.json.
+
+The local compiler produced a validated draft, the second live technical decision compared append-only formats, and a disposable public rust-lang/rust poll observed BASELINE → VERIFIED → VERIFIED → NO_CHANGE. Its grant was paused after the demonstration. Validation-only diagnosis reproduced invalid extra ranking indices on both failed singleton cases. See docs/RESEARCH.md. The raw negative results remain intact. The suite now passes 80 tests. Python dependency checks, Ruff, frontend build and advisory scans succeeded; one test-client deprecation remains.
+
+Next independent task: use research/alterbench/WORKSHEET.md and TIMING.md. No genuine review file or human time samples were located in the checked repository and active state. No held-out run was started. After human adjudication run the documented 18 comparisons once; calculate paired signed time only from actual timing records. Gemini credentials are unavailable. Portfolio walkthrough: docs/DEMO.md; advanced learning: learning/research-engineering.md. Technical next task after the next real scheduled slot: inspect coverage, checkpoint movement, duplicate suppression, and which papers the owner actually found worth reading.
+
+**Status:** local release candidate. Fedora WSL runs the single-owner app, SQLite and scheduler. The three public workflows and an existing Ollama model have been exercised. Paid access is disabled. Do not describe this as a completed scientific evaluation or a generally validated product.
+
+## Verified behavior
+
+- The PRD copy has SHA-256 `457966c0c17e1d60dc88364dfb19b593b1f314a6aa966d3fc687fd3d87e09f7f`. Use §§0A/0B, 18A and 24A/B on demand.
+- Run `python -m pytest -q` inside the Fedora environment. The current suite passed 76 tests. Two subprocess crash tests inject process death after task persistence and after report rename. Additional regressions cover persisted retry backoff and revocation between repository requests. Dependency health passed. One dependency warned about its test client.
+- `(cd frontend && npm run build)` passed TypeScript and Vite. A separate Chromium smoke exercised compilation, approval, closing the tab, a persisted scheduled result, evidence inspection, preference confirmation, pause and export. Reproduce against an empty disposable server using `python tests/browser_smoke.py --url http://127.0.0.1:18765` from an environment with Playwright and Chromium.
+- `python research/experiments/live_smoke.py --out <new-directory>` runs real anonymous public reads and local inference against isolated state. The first trial exposed a changed GitHub title. Its report is preserved as PARTIAL. The second used indexed ranking and exact retrieved text. The two real Radar slots yielded BASELINE and NO_CHANGE. The comparison yielded VERIFIED. Repository Steward yielded BASELINE with checked source records. See `research/experiments/live-001/` and `live-002/`.
+- ALTERBench includes 30 frozen synthetic cases. Development and validation exercised 24 cases × 3 variants with actual local inference. The direct route won on validation. The application now skips ranking when only one item qualifies; the retained studies describe the original, frozen selection policies.
+
+## Resume here
+
+Check docs/VERIFICATION.md for the most recent verification and remaining gates. Continue from that record if it is newer than this summary. Protect the sealed split. Review synthetic labels independently before a final held-out evaluation; human manual timing has not been collected. No Gemini account-specific eligibility or inference is claimed. No commit, push, hosted deployment, paid request, or account change was performed.
+
+Use docs/ARCHITECTURE.md for the implemented system, docs/LEARNING.md for labs, and docs/adr/ for the checkout, trust and zero-spend decisions. Runtime state and credentials belong outside the checkout. Generated research traces contain public observation metadata or synthetic cases.
+

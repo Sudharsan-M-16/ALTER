@@ -1,0 +1,26 @@
+{
+  "sha256": "8898ea97f42bb87baab03b87fab16daf4803dcb78784557131065f4b40a78d7e",
+  "cases": 30,
+  "split": {
+    "development": 18,
+    "validation": 6,
+    "heldout": 6
+  },
+  "human_reviewed": false,
+  "model": "mistral:latest",
+  "model_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+  "implementation_sha256": "796307e0f3e34411eb57d661e02f98f55570c5d45cb2adc985ce469fe77655d5",
+  "split_used": "validation",
+  "limits": {
+    "max_calls": 5,
+    "context_tokens": 4096,
+    "max_output": 384,
+    "deadline": 120,
+    "requests_per_minute": 36,
+    "requests_per_day": 250,
+    "reserved_tokens_per_minute": 147456
+  },
+  "human_manual_baseline": null,
+  "provider": "local Ollama",
+  "repeats": 1
+}

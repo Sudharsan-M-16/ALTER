@@ -1,0 +1,10 @@
+{
+  "sha256": "8898ea97f42bb87baab03b87fab16daf4803dcb78784557131065f4b40a78d7e",
+  "cases": 30,
+  "split": {
+    "development": 18,
+    "validation": 6,
+    "heldout": 6
+  },
+  "human_reviewed": false
+}

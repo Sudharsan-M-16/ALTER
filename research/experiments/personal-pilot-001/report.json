@@ -1,0 +1,588 @@
+{
+  "baseline_sources": [
+    "arxiv_ai_pilot"
+  ],
+  "case": "personal_ai_research",
+  "contract_sha256": "626d6f10e3cb0cae7a3945aa84b1cec5c34ab5147d9c83e0a4841b8b0ea4fed0",
+  "cost_microusd": 0,
+  "coverage": [
+    {
+      "observed_at": "2026-11-30T10:43:24Z",
+      "reason": null,
+      "source": "arxiv_ai_pilot",
+      "status": "ok"
+    }
+  ],
+  "evidence": [
+    {
+      "content_hash": "4ae465ad37e1139a3d3228557a46132648c0dab66595f7cdab2bc4bb5d119fe9",
+      "excerpt": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+      "id": "arxiv_ai_pilot/paper_0ab80789c43a03ea59ad8317",
+      "item": "paper_0ab80789c43a03ea59ad8317",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37957v1"
+    },
+    {
+      "content_hash": "1dfa86e1f0dde673cb2838adf781445fe418eac877147e049c491d0bccf90b9f",
+      "excerpt": "4EVER: Efficient and Exact Rendering for Volumetric Video with 4D Ellipsoids",
+      "id": "arxiv_ai_pilot/paper_c45f00463deecab95fc11cbb",
+      "item": "paper_c45f00463deecab95fc11cbb",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37956v1"
+    },
+    {
+      "content_hash": "efbb34addf72c59f0fbe68572cbc7c9ece7c5712fd6f83cbe49c8191d864d39b",
+      "excerpt": "Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments",
+      "id": "arxiv_ai_pilot/paper_b7abf0304636688f645228d8",
+      "item": "paper_b7abf0304636688f645228d8",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37955v1"
+    },
+    {
+      "content_hash": "d2caf821c869f4b64f1e7637905e7923cd8a8ecdf8582c0c788e9867c49929b8",
+      "excerpt": "TrackCast: Forecasting Object Motion as Full-Surface 3D Point Tracks",
+      "id": "arxiv_ai_pilot/paper_8cffebbe12fe0c63391a4c22",
+      "item": "paper_8cffebbe12fe0c63391a4c22",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37954v1"
+    },
+    {
+      "content_hash": "1ad20ffb7e8fee6ec610ece6eac33a39336e24876863d88b6e4291e3469199ba",
+      "excerpt": "Local Matters: Calibration Requirements in Online Conformal Forecasting",
+      "id": "arxiv_ai_pilot/paper_fcf7e77c0c86c50393f7aead",
+      "item": "paper_fcf7e77c0c86c50393f7aead",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37953v1"
+    },
+    {
+      "content_hash": "6e75852cba6f95820f04183463ed26efea067fd7f8fec54f4b7894524758630e",
+      "excerpt": "Native Position Reindexing for Sparse Attention",
+      "id": "arxiv_ai_pilot/paper_d67ea19d622066a08784552b",
+      "item": "paper_d67ea19d622066a08784552b",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37952v1"
+    },
+    {
+      "content_hash": "1f2a0d20421dfa8d8fd20e6daa6a205968350d24c02e1a230388f0e4c75242fd",
+      "excerpt": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
+      "id": "arxiv_ai_pilot/paper_7385c56c7cb702ee78e526dc",
+      "item": "paper_7385c56c7cb702ee78e526dc",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37948v1"
+    },
+    {
+      "content_hash": "1eabc7fa00f8bfd7a24ecbc9b68b2d634008c84a6639d40d8a7461e3fcb81af4",
+      "excerpt": "Agnostic Online Learning with Reliable Abstention",
+      "id": "arxiv_ai_pilot/paper_0653de3ef933d0992dae045c",
+      "item": "paper_0653de3ef933d0992dae045c",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37947v1"
+    },
+    {
+      "content_hash": "621a4e4098f353535388bd9d759ebe50b79dd5cc61ffe5e7fac61f179d90a01e",
+      "excerpt": "Jojo4D: Bundle Adjustment Strikes Back in Dynamic Scenes",
+      "id": "arxiv_ai_pilot/paper_641be316448ba35ba4ab1f99",
+      "item": "paper_641be316448ba35ba4ab1f99",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37946v1"
+    },
+    {
+      "content_hash": "2cf88e808a38580d4b8df209c9be014df18c4a3d7c28a17eac34d4044fa8e4cc",
+      "excerpt": "Bowerbird: Evolving and Internalizing Behavioral Strategies for Long-Horizon Visual Coding",
+      "id": "arxiv_ai_pilot/paper_77bb2c08968a5d1b0e01d2e1",
+      "item": "paper_77bb2c08968a5d1b0e01d2e1",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37943v1"
+    },
+    {
+      "content_hash": "cc7ba341efb3e5369dab4ddd1ba1b5a8165894e5cb6ce214538861a0c47ff815",
+      "excerpt": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+      "id": "arxiv_ai_pilot/paper_3e9778aaad0454c9fb76fa77",
+      "item": "paper_3e9778aaad0454c9fb76fa77",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37942v1"
+    },
+    {
+      "content_hash": "5ea669525c8e512a89f8c93f62a546f4b5d977347fd2d4a78cd9a607032d1563",
+      "excerpt": "COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields",
+      "id": "arxiv_ai_pilot/paper_e72b52c8f1eb473d02b069b3",
+      "item": "paper_e72b52c8f1eb473d02b069b3",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37941v1"
+    },
+    {
+      "content_hash": "060c3856c655ff03896e21be325108c67e42eb6dea53f9160a90d78ad30ed7a7",
+      "excerpt": "What Can a Time Series of Loss, Weight Norm, or Neuron Activation Reveal About a Neural Network?",
+      "id": "arxiv_ai_pilot/paper_645c5899b0fecc4cc171b5f6",
+      "item": "paper_645c5899b0fecc4cc171b5f6",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37938v1"
+    },
+    {
+      "content_hash": "76af8ca9adb4a4706ce8253db5a4ea719b59967be6a5178ba709b596469bf812",
+      "excerpt": "Bench the Weights: Can AI Agents Debug Neural Networks?",
+      "id": "arxiv_ai_pilot/paper_2faa8f9868cb47ab7b5820e9",
+      "item": "paper_2faa8f9868cb47ab7b5820e9",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37936v1"
+    },
+    {
+      "content_hash": "1ec7e200c3b5dc291a176aa719a261578c427620e83879a891a770ccd2943820",
+      "excerpt": "A Quantum Duality for Grokking Transformers",
+      "id": "arxiv_ai_pilot/paper_6512bd829fc8092bf3f24455",
+      "item": "paper_6512bd829fc8092bf3f24455",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37934v1"
+    },
+    {
+      "content_hash": "22112eb84268f94b0a42d984c237586c13ce7088cd4703848ae8257abe604638",
+      "excerpt": "Mundo: Towards Customizable World Models",
+      "id": "arxiv_ai_pilot/paper_97f1fe196c73f9895dbe9aa9",
+      "item": "paper_97f1fe196c73f9895dbe9aa9",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37932v1"
+    },
+    {
+      "content_hash": "d2ba730789677d9065244df9f795ba2494e00dfa27c71dee5db7096a21185439",
+      "excerpt": "Sat3D-Bench: Benchmarking Large-Scale 3D Scene Generation from a Single Satellite Image",
+      "id": "arxiv_ai_pilot/paper_cf5a61205c34686cc1ebac13",
+      "item": "paper_cf5a61205c34686cc1ebac13",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37929v1"
+    },
+    {
+      "content_hash": "270de24c29867eb778ba1c1eca449cc1b755dc349413d863e0a993afd944c9b1",
+      "excerpt": "Training with Honeypots: Reshaping How LLMs Fail Under Adversarial Attacks",
+      "id": "arxiv_ai_pilot/paper_d1313a280a111f40335c0ac3",
+      "item": "paper_d1313a280a111f40335c0ac3",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37917v1"
+    },
+    {
+      "content_hash": "b16d8afa8414c671db2e102ca0e18ed74f69f1f080aa567d8f374b742621a538",
+      "excerpt": "Pisco Sour: Blending Distillation and Demonstrations for End-to-End Driving",
+      "id": "arxiv_ai_pilot/paper_028d7bdd0a30612f54e60ec1",
+      "item": "paper_028d7bdd0a30612f54e60ec1",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37909v1"
+    },
+    {
+      "content_hash": "65156e7ef6ec8dda149c3c94072bd6f420fdd2850e81caff4a765fcb9e4d6860",
+      "excerpt": "A Proactive Longitudinal Clinical Agent for ICU Monitoring",
+      "id": "arxiv_ai_pilot/paper_98df938fbfb49514b4e401c9",
+      "item": "paper_98df938fbfb49514b4e401c9",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37906v1"
+    },
+    {
+      "content_hash": "97a4736f5f2366a8058a4400a712dc6cee9581649aec28f0b1b8c3ec67eb28e8",
+      "excerpt": "Neurosymbolic disaster assessment from satellite imagery",
+      "id": "arxiv_ai_pilot/paper_c1c8d11566b264253a71057b",
+      "item": "paper_c1c8d11566b264253a71057b",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37905v1"
+    },
+    {
+      "content_hash": "eb8becc55ee0746167c91f3de535b536f882bad680654392171497aacaa70aa7",
+      "excerpt": "Structure-Constrained Optimal Transport for Pulmonary Vessel Point Cloud Registration in Longitudinal Chest CT",
+      "id": "arxiv_ai_pilot/paper_fde4aaf3a4649e7491bfeea1",
+      "item": "paper_fde4aaf3a4649e7491bfeea1",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37901v1"
+    },
+    {
+      "content_hash": "46c83bd7372cb8060ea350f285cb48724210c77f09fd0f1384fb7040434e4d0c",
+      "excerpt": "Generative Ising Models on a Quantum Annealer",
+      "id": "arxiv_ai_pilot/paper_14b24870f0c0707dcb1ef1cf",
+      "item": "paper_14b24870f0c0707dcb1ef1cf",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37899v1"
+    },
+    {
+      "content_hash": "5fdd6fd55c6b895be9a8b3f91a428c8c3dd11933808696411afff7c1689ebd8d",
+      "excerpt": "AnyStitch: Generative Large Parallax Image Stitching",
+      "id": "arxiv_ai_pilot/paper_9b8053b00d042f0f81b0def7",
+      "item": "paper_9b8053b00d042f0f81b0def7",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37898v1"
+    },
+    {
+      "content_hash": "64b281d11348ab4b8b274f4a01f6d3670079130209456ef6848dd9452e33d4ea",
+      "excerpt": "InstanceRecon: Instance-Decomposed Scene Reconstruction from Sparse Views",
+      "id": "arxiv_ai_pilot/paper_841526c5fcc0817195f3f7c0",
+      "item": "paper_841526c5fcc0817195f3f7c0",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37891v1"
+    },
+    {
+      "content_hash": "ede413673594e22fc9a702764dbd1f33f19b0d74eac7581ad886ffcdba2d8d84",
+      "excerpt": "Localization Is Sufficient for GPS-Denied Aerial Navigation",
+      "id": "arxiv_ai_pilot/paper_46313934efc05988ca69ab78",
+      "item": "paper_46313934efc05988ca69ab78",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37888v1"
+    },
+    {
+      "content_hash": "5227cad56694ccbd1431ff0b4d3cb24561fdadcac204fb59e674cc2d2d0a7de5",
+      "excerpt": "Exploring the Potential of Multi-objective Optimization for Single-task Model Learning",
+      "id": "arxiv_ai_pilot/paper_d3d0f93414c650d34feb8865",
+      "item": "paper_d3d0f93414c650d34feb8865",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37884v1"
+    },
+    {
+      "content_hash": "de18af079ed0dfde0b7ee892595ca216de82bfaa34b08aa343f09f50d6dcfa20",
+      "excerpt": "Spatial But Not Temporal Reward Sparsity Drives Slow Policy Learning",
+      "id": "arxiv_ai_pilot/paper_e1a5c8ba15fcfb37f386b451",
+      "item": "paper_e1a5c8ba15fcfb37f386b451",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37882v1"
+    },
+    {
+      "content_hash": "b2d4f730f629e0d2e843aab92723e2d61b148dc7bc94c8e54d5b7b91972e643b",
+      "excerpt": "Puns Lost in Translation: A Location-Based Measure and Benchmark for English-French Pun Translation",
+      "id": "arxiv_ai_pilot/paper_d36444404d99a0746c771914",
+      "item": "paper_d36444404d99a0746c771914",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37881v1"
+    },
+    {
+      "content_hash": "59eb5e174f99735d168a4f0fcee54f280c96f797d11b17632149807470c24bdc",
+      "excerpt": "The Role of Recurrent Memory in Event-Based Vision",
+      "id": "arxiv_ai_pilot/paper_069ef0292f8c6aa8e2505df5",
+      "item": "paper_069ef0292f8c6aa8e2505df5",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37880v1"
+    },
+    {
+      "content_hash": "a8f624a99e8f0b9db9b424d3e2b1687d7225e82cf1ceec83867e4f72ab21c98a",
+      "excerpt": "EchoMERIT: Unifying Clinical Experience, Tool Correction, and Deterministic Verification for Echocardiography Agents",
+      "id": "arxiv_ai_pilot/paper_14f9b9a548bb4b534f0f41bf",
+      "item": "paper_14f9b9a548bb4b534f0f41bf",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37877v1"
+    },
+    {
+      "content_hash": "7492ec19fc944af90119acc81a4f3b0286f495c1259293e6ef36fae807d7aae2",
+      "excerpt": "Argus: From Rasterized-Camera Self-Play to Real-Camera Driving",
+      "id": "arxiv_ai_pilot/paper_e260f432dd9c2ff63250dfd3",
+      "item": "paper_e260f432dd9c2ff63250dfd3",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37876v1"
+    },
+    {
+      "content_hash": "dd9e04c746dc17d0c6413fc40dec676f0c8353ca88a5d6a9aedca1fb33c8af8e",
+      "excerpt": "Evaluating the Diagnostic Contribution of Learned Myocardial Motion Beyond Volumetric Indices in Cine MRI",
+      "id": "arxiv_ai_pilot/paper_dca6fb007aa93d813e752228",
+      "item": "paper_dca6fb007aa93d813e752228",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37871v1"
+    },
+    {
+      "content_hash": "c3dc106524d2d0812c6eb076c9f9daaabbb81719591b35f2edecf2f46ba42fb0",
+      "excerpt": "Parvulus: A 10M-Scale World Action Model for Robot Manipulation",
+      "id": "arxiv_ai_pilot/paper_09bbab3af762066ec3304e08",
+      "item": "paper_09bbab3af762066ec3304e08",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37870v1"
+    },
+    {
+      "content_hash": "9b2129d572024ef6714e32bae4caa23021045f94b037f99c44fcc9fe881b4877",
+      "excerpt": "Markov Metrical Task Systems",
+      "id": "arxiv_ai_pilot/paper_c9bc90df428568cfb2973b31",
+      "item": "paper_c9bc90df428568cfb2973b31",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37867v1"
+    },
+    {
+      "content_hash": "01b87fac5889cf3a22ee2a4bb8a607caca06719c3878d34c67b9df68f1bc3bc6",
+      "excerpt": "CiPAL: Scaling Probabilistic Learning Under Algebraic Constraints",
+      "id": "arxiv_ai_pilot/paper_cad55ee9c1039476b95698b1",
+      "item": "paper_cad55ee9c1039476b95698b1",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37861v1"
+    },
+    {
+      "content_hash": "539c00fd9bc3e2feb62e46f820add4304873847418e29b38dd99f24bd38ff369",
+      "excerpt": "MineNetTrace: A trajectory inference approach and Sentinel-2 benchmark for global mine monitoring",
+      "id": "arxiv_ai_pilot/paper_a275deb11f66d8c869485cac",
+      "item": "paper_a275deb11f66d8c869485cac",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37858v1"
+    },
+    {
+      "content_hash": "a90ebc310999a3b1c52187e1ff4aba778b3cb2392406ebc5ee506fad6a990714",
+      "excerpt": "Monitoring Activations for Real-Time Detection of Cyber Misuse",
+      "id": "arxiv_ai_pilot/paper_708ec17ea40079787640125e",
+      "item": "paper_708ec17ea40079787640125e",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37857v1"
+    },
+    {
+      "content_hash": "8035727b048a870654b34a7da126d34580dcbf28d1033dc7525b7276f5247d8e",
+      "excerpt": "ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision",
+      "id": "arxiv_ai_pilot/paper_46b36522355fb7dceec2f0b9",
+      "item": "paper_46b36522355fb7dceec2f0b9",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37854v1"
+    },
+    {
+      "content_hash": "87739682be508b28fbc5fbcb57d31e8cbdb5de61c840056a868bb6ab1be35ca0",
+      "excerpt": "Privacy Amplification by Shuffling via Random Allocation among Clones",
+      "id": "arxiv_ai_pilot/paper_13cf0c304baecf967cd91c0a",
+      "item": "paper_13cf0c304baecf967cd91c0a",
+      "observed_at": "2026-11-30T10:43:24Z",
+      "source": "arxiv_ai_pilot",
+      "uri": "https://arxiv.org/abs/2611.37850v1"
+    }
+  ],
+  "findings": [
+    {
+      "evidence_id": "arxiv_ai_pilot/paper_14f9b9a548bb4b534f0f41bf",
+      "text": "EchoMERIT: Unifying Clinical Experience, Tool Correction, and Deterministic Verification for Echocardiography Agents"
+    },
+    {
+      "evidence_id": "arxiv_ai_pilot/paper_fcf7e77c0c86c50393f7aead",
+      "text": "Local Matters: Calibration Requirements in Online Conformal Forecasting"
+    },
+    {
+      "evidence_id": "arxiv_ai_pilot/paper_77bb2c08968a5d1b0e01d2e1",
+      "text": "Bowerbird: Evolving and Internalizing Behavioral Strategies for Long-Horizon Visual Coding"
+    },
+    {
+      "evidence_id": "arxiv_ai_pilot/paper_c1c8d11566b264253a71057b",
+      "text": "Neurosymbolic disaster assessment from satellite imagery"
+    },
+    {
+      "evidence_id": "arxiv_ai_pilot/paper_0ab80789c43a03ea59ad8317",
+      "text": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses"
+    }
+  ],
+  "issues": [],
+  "limitations": [
+    "Most recent 40 entries across five arXiv categories; keyword overlap ranks project relevance. Abstract-based reading notes."
+  ],
+  "mode": "live_feed",
+  "provider": "deterministic-extractive-v1",
+  "reading_notes": [
+    {
+      "activity": "Compare coverage and risk across two acquisition sites; distinguish calibration from discrimination.",
+      "authors": [
+        "Xinyue Liang",
+        "Yue Zhou",
+        "Dianye Huang",
+        "Zhongliang Jiang"
+      ],
+      "basis": "Abstract only; statements are attributed to the authors.",
+      "concepts": [
+        "calibration",
+        "foundation model",
+        "multimodal",
+        "reasoning",
+        "verification"
+      ],
+      "date": "2026-11-27T18:31:14Z",
+      "limitations": "Methods, empirical claims and generalization have not been independently checked.",
+      "prerequisites": "Understand conditional probability, calibration error and dataset shift.",
+      "problem_context": "Quantitative echocardiography requires synthesizing multiple cine views, executing guideline equations, and deferring when an exam cannot support a query.",
+      "reading_priority": 1,
+      "relevance": [
+        "MedShift",
+        "ProofLedger",
+        "AI research education"
+      ],
+      "reported_contribution": "We present EchoMERIT (Memory-Enhanced Reasoning with Integrated Tool Verification), a closed-loop echocardiography agent framework with three components.",
+      "source": "https://arxiv.org/abs/2611.37877v1",
+      "title": "EchoMERIT: Unifying Clinical Experience, Tool Correction, and Deterministic Verification for Echocardiography Agents",
+      "type": "arXiv preprint; peer review unverified",
+      "why_read": "Connects calibration to MedShift."
+    },
+    {
+      "activity": "Compare coverage and risk across two acquisition sites; distinguish calibration from discrimination.",
+      "authors": [
+        "Manush Sanchela",
+        "Pritam Anand"
+      ],
+      "basis": "Abstract only; statements are attributed to the authors.",
+      "concepts": [
+        "calibration",
+        "distribution shift",
+        "evaluation"
+      ],
+      "date": "2026-11-27T18:59:45Z",
+      "limitations": "Methods, empirical claims and generalization have not been independently checked.",
+      "prerequisites": "Understand conditional probability, calibration error and dataset shift.",
+      "problem_context": "This paper emphasizes the significance of the Local Calibration Requirement (LCR) for probabilistic forecasting models used in real-time, risk-aware decision support.",
+      "reading_priority": 2,
+      "relevance": [
+        "MedShift",
+        "AI research education"
+      ],
+      "reported_contribution": "We show that, while Adaptive Conformal Inference (ACI) meets the global calibration requirement, it satisfies the LCR only to a limited extent, particularly under sudden distribution shifts.",
+      "source": "https://arxiv.org/abs/2611.37953v1",
+      "title": "Local Matters: Calibration Requirements in Online Conformal Forecasting",
+      "type": "arXiv preprint; peer review unverified",
+      "why_read": "Connects distribution shift, calibration to MedShift."
+    },
+    {
+      "activity": "Trace a numerical claim to its source and recompute it; record retrieval and reasoning errors separately.",
+      "authors": [
+        "Hai-Long Sun",
+        "Chenglei Wang",
+        "Jingdong Chen",
+        "Han Peng"
+      ],
+      "basis": "Abstract only; statements are attributed to the authors.",
+      "concepts": [
+        "evaluation",
+        "multimodal",
+        "reinforcement learning",
+        "verification"
+      ],
+      "date": "2026-11-27T18:58:37Z",
+      "limitations": "Methods, empirical claims and generalization have not been independently checked.",
+      "prerequisites": "Study retrieval recall, conditional generation and claim-level evidence checking.",
+      "problem_context": "Multimodal agents can now develop websites from reference screenshots through long-horizon workflows of perception, coding, and verification.",
+      "reading_priority": 3,
+      "relevance": [
+        "ProofLedger",
+        "AI research education"
+      ],
+      "reported_contribution": "In this paper, we propose Bowerbird, a framework that combines step-level evaluation, feedback-guided strategy evolution, and strategy internalization.",
+      "source": "https://arxiv.org/abs/2611.37943v1",
+      "title": "Bowerbird: Evolving and Internalizing Behavioral Strategies for Long-Horizon Visual Coding",
+      "type": "arXiv preprint; peer review unverified",
+      "why_read": "Connects verification to ProofLedger."
+    },
+    {
+      "activity": "Compare coverage and risk across two acquisition sites; distinguish calibration from discrimination.",
+      "authors": [
+        "Arushi Gupta",
+        "Tianyuan Huang",
+        "Zhecheng Wang",
+        "Joy Hsu",
+        "Jiajun Wu"
+      ],
+      "basis": "Abstract only; statements are attributed to the authors.",
+      "concepts": [
+        "calibration",
+        "foundation model",
+        "reasoning"
+      ],
+      "date": "2026-11-27T18:47:03Z",
+      "limitations": "Methods, empirical claims and generalization have not been independently checked.",
+      "prerequisites": "Understand conditional probability, calibration error and dataset shift.",
+      "problem_context": "After disasters, responders use satellite imagery to quickly assess damage and guide response at scale.",
+      "reading_priority": 4,
+      "relevance": [
+        "MedShift",
+        "AI research education"
+      ],
+      "reported_contribution": "Here, we introduce SIREN, a neurosymbolic framework that predicts properties of entities such as buildings and roads from satellite imagery and combines these predictions through explicit reasoning to answer diverse questions.",
+      "source": "https://arxiv.org/abs/2611.37905v1",
+      "title": "Neurosymbolic disaster assessment from satellite imagery",
+      "type": "arXiv preprint; peer review unverified",
+      "why_read": "Connects calibration to MedShift."
+    },
+    {
+      "activity": "Specify a matched direct baseline and a failure condition before trying the proposed technique.",
+      "authors": [
+        "Sohee Yang",
+        "Selcuk Gun",
+        "Nora Kassner",
+        "Rafael Mosquera-G\u00f3mez",
+        "Minsuk Chang",
+        "Yennie Jun",
+        "Yuan Shangguan",
+        "Julie Liu",
+        "Idan Heimlich Shtacher",
+        "Michele Bevilacqua",
+        "Yang Song",
+        "Abhijit Rao",
+        "Sun Jae Lee",
+        "Eric Zhu",
+        "Chenmei Li",
+        "Palak Jain",
+        "Abhirut Gupta",
+        "Jifan Zhu",
+        "Shashi Narayan",
+        "Stephan Lee",
+        "Prateek Kolhar",
+        "Anirudha Rayasam",
+        "Xiaowei Li",
+        "Kurt Bollacker",
+        "Peter Mattson",
+        "Mor Geva",
+        "Max Bartolo",
+        "Sebastian Riedel"
+      ],
+      "basis": "Abstract only; statements are attributed to the authors.",
+      "concepts": [
+        "delegation",
+        "evaluation"
+      ],
+      "date": "2026-11-27T18:59:57Z",
+      "limitations": "Methods, empirical claims and generalization have not been independently checked.",
+      "prerequisites": "Review decision policies, task dependencies and evaluation under a resource budget.",
+      "problem_context": "As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services.",
+      "reading_priority": 5,
+      "relevance": [
+        "ALTER",
+        "AI research education"
+      ],
+      "reported_contribution": "We present MultiVerse, a benchmark for cross-service delegation that simulates 35 real-world services with 809 tools in a self-contained sandbox.",
+      "source": "https://arxiv.org/abs/2611.37957v1",
+      "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+      "type": "arXiv preprint; peer review unverified",
+      "why_read": "Connects delegation to ALTER."
+    }
+  ],
+  "report_detail": "standard",
+  "route_reasons": {
+    "read": "Independent approved sources can be observed concurrently.",
+    "synthesize": "Deterministic selection satisfies this evidence check.",
+    "verify": "Exact excerpt, citation and coverage checks run in code."
+  },
+  "snapshot_sha256": "c36106e39a6d882895379eb3d9be117e692ec04cbcec4987f7d967aff0d7e349",
+  "status": "BASELINE",
+  "workflow": "research_radar"
+}

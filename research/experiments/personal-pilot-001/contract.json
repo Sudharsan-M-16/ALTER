@@ -1,0 +1,43 @@
+{
+  "id": "personal_ai_research",
+  "source_mode": "live_feed",
+  "contract": {
+    "schema_version": 1,
+    "mode": "research_radar",
+    "mission": null,
+    "repository": null,
+    "objective": "Personal AI Research Intelligence and Technical Knowledge Monitoring for MedShift, ProofLedger, ALTER and my development as an AI research engineer.",
+    "materiality_keyword": "*",
+    "research_brief": true,
+    "max_findings": 5,
+    "interval_seconds": 86400,
+    "source_policy": {
+      "grant_expires_at": 1798627404,
+      "required_sources": [
+        "arxiv_ai_pilot"
+      ],
+      "allowed_tools": [
+        "feed_read"
+      ]
+    },
+    "output": "evidence_digest",
+    "verification": "exact_excerpt_and_coverage",
+    "activation": "explicit",
+    "report_detail": "standard",
+    "baseline_behavior": "summarize_current",
+    "external_mutation": "forbidden",
+    "limits": {
+      "max_tasks": 8,
+      "max_parallel": 3,
+      "max_model_calls": 1,
+      "max_retries_per_task": 1,
+      "deadline_seconds": 60,
+      "budget_microusd": 0
+    },
+    "hosted_model": "mistral:latest",
+    "provider": "ollama"
+  },
+  "snapshots": [],
+  "previous": {},
+  "provider_fault": "none"
+}

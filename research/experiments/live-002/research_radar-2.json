@@ -1,0 +1,122 @@
+{
+  "id": "15e1a684004e42998cd7d6c21019c543",
+  "contract_id": "9d0f11f63a444c3198a56e68347e9f7f",
+  "version": 1,
+  "slot": "utc/1795960214",
+  "state": "NO_CHANGE",
+  "deadline": 1795960454,
+  "attempts": [
+    {
+      "node": "read_0",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795960214,
+      "ended": 1795960214
+    },
+    {
+      "node": "draft",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795960214,
+      "ended": 1795960214
+    },
+    {
+      "node": "verify",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795960214,
+      "ended": 1795960214
+    }
+  ],
+  "report": {
+    "baseline_sources": [],
+    "case": "material-change",
+    "contract_sha256": "53d737aab1b9490a5936e446bad6c20ceb7a2ea3fc4e5493026ba3b07f21175e",
+    "cost_microusd": 0,
+    "coverage": [
+      {
+        "observed_at": "2026-11-29T13:50:14Z",
+        "reason": null,
+        "source": "arxiv_recent_dc",
+        "status": "ok"
+      }
+    ],
+    "evidence": [
+      {
+        "content_hash": "38f769cb480ea51bcf87763891ef72258dbae667f3f9c1523a719119d8974edf",
+        "excerpt": "Deep Reinforcement Learning for Multi-UAV Data Harvesting Under Variable Team Sizes and Agent Loss",
+        "id": "arxiv_recent_dc/paper_fb40ad2755a619fd71554d31",
+        "item": "paper_fb40ad2755a619fd71554d31",
+        "observed_at": "2026-11-29T13:50:14Z",
+        "source": "arxiv_recent_dc",
+        "uri": "https://arxiv.org/abs/2611.34818v1"
+      },
+      {
+        "content_hash": "3e8d4fd5ecb4d8747c3df202d8b4f2147e9a5e86e85f9d5f46b63ca4c1dbc502",
+        "excerpt": "PipeAxes: Decoupling Compute and Communication Granularities for Pipeline-Parallel LLM Serving",
+        "id": "arxiv_recent_dc/paper_06529ac57c96482cc927d7d2",
+        "item": "paper_06529ac57c96482cc927d7d2",
+        "observed_at": "2026-11-29T13:50:14Z",
+        "source": "arxiv_recent_dc",
+        "uri": "https://arxiv.org/abs/2611.34615v1"
+      }
+    ],
+    "findings": [],
+    "issues": [],
+    "limitations": [
+      "Public RSS titles only. Coverage is limited to this feed window.",
+      "Exact excerpts and keyword materiality only."
+    ],
+    "mode": "live_feed",
+    "provider": "deterministic-extractive-v1",
+    "report_detail": "standard",
+    "snapshot_sha256": "ace27dc0dfc6adaf885811c5d5a8e67d3d73d7abf925b64a2c6497887dd902e1",
+    "status": "NO_CHANGE",
+    "workflow": "research_radar"
+  },
+  "model_attempts": [],
+  "ledger": [],
+  "approved_case": {
+    "id": "material-change",
+    "source_mode": "live_feed",
+    "contract": {
+      "schema_version": 1,
+      "mode": "research_radar",
+      "mission": null,
+      "repository": null,
+      "objective": "Observe the approved public sample for the local integration smoke.",
+      "materiality_keyword": "*",
+      "interval_seconds": 65,
+      "source_policy": {
+        "grant_expires_at": 1795960749,
+        "required_sources": [
+          "arxiv_recent_dc"
+        ],
+        "allowed_tools": [
+          "feed_read"
+        ]
+      },
+      "output": "evidence_digest",
+      "verification": "exact_excerpt_and_coverage",
+      "activation": "explicit",
+      "report_detail": "standard",
+      "baseline_behavior": "summarize_current",
+      "external_mutation": "forbidden",
+      "limits": {
+        "max_tasks": 8,
+        "max_parallel": 3,
+        "max_model_calls": 1,
+        "max_retries_per_task": 1,
+        "deadline_seconds": 240,
+        "budget_microusd": 0
+      },
+      "hosted_model": "mistral:latest",
+      "provider": "ollama"
+    },
+    "snapshots": [],
+    "previous": {},
+    "provider_fault": "none"
+  },
+  "rubric": "exact_excerpt_and_coverage_v1",
+  "source_tree_sha256": "da5a2183fbb8ab5be10e1fe21092c553a50a7eabb5f8147ce317533e9585d02f"
+}

@@ -1,0 +1,155 @@
+{
+  "id": "b15de6ed6c7d47cdaf9f686d3eb71c3e",
+  "contract_id": "68571dee53284c0fbf0c36955e3ac9c1",
+  "version": 1,
+  "slot": "utc/1795960218",
+  "state": "BASELINE",
+  "deadline": 1795960458,
+  "attempts": [
+    {
+      "node": "read_0",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795960218,
+      "ended": 1795960219
+    },
+    {
+      "node": "draft",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795960219,
+      "ended": 1795960220
+    },
+    {
+      "node": "verify",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795960220,
+      "ended": 1795960220
+    }
+  ],
+  "report": {
+    "baseline_sources": [
+      "github"
+    ],
+    "case": "project-updates",
+    "contract_sha256": "7d984fa83d0556f65c5070456ccd850d8a94eec9f8a351cd61c32c9b19fce13b",
+    "cost_microusd": 0,
+    "coverage": [
+      {
+        "observed_at": "2026-11-29T13:50:18Z",
+        "reason": null,
+        "source": "github",
+        "status": "ok"
+      }
+    ],
+    "evidence": [
+      {
+        "content_hash": "861da2411f1ddb189e4d4cd5a7a45b91e68b0b82ccea6486df5412337c83c1e2",
+        "excerpt": "pull #11785 (open, 2026-11-29T13:38:01Z): docs:  update README from feature branch",
+        "id": "github/issue_11785",
+        "item": "issue_11785",
+        "observed_at": "2026-11-29T13:50:18Z",
+        "source": "github",
+        "uri": "https://github.com/octocat/Hello-World/pull/11785"
+      },
+      {
+        "content_hash": "f2c7b3bc8cca83c61e00f8361539512f6afb6e432cb7e71b82d7a02858fb1db8",
+        "excerpt": "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d Merge pull request #6 from Spaceghost/patch-1",
+        "id": "github/commit_7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+        "item": "commit_7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+        "observed_at": "2026-11-29T13:50:18Z",
+        "source": "github",
+        "uri": "https://github.com/octocat/Hello-World/commit/7fd1a60b01f91b314f59955a4e4d4e80d8edf11d"
+      }
+    ],
+    "findings": [
+      {
+        "evidence_id": "github/commit_7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+        "text": "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d Merge pull request #6 from Spaceghost/patch-1"
+      },
+      {
+        "evidence_id": "github/issue_11785",
+        "text": "pull #11785 (open, 2026-11-29T13:38:01Z): docs:  update README from feature branch"
+      }
+    ],
+    "issues": [],
+    "limitations": [
+      "Scope is the contract's bounded observation window of issues, PRs and commits."
+    ],
+    "mode": "live_repo",
+    "model_attempts": [
+      {
+        "input_tokens": 153,
+        "model": "mistral:latest",
+        "output_tokens": 38,
+        "prompt_hash": "750e21fba64ca53e3f7d9777c06041567ce6fbf4d853d3ad1e536aad4362ceb5",
+        "provider": "ollama",
+        "started": 1795960219
+      }
+    ],
+    "provider": "ollama",
+    "report_detail": "standard",
+    "repository": "octocat/Hello-World",
+    "snapshot_sha256": "377402b7a3a39f8732d7ebb0cd2514a485ea41435ece4599c13cde7a0d276668",
+    "status": "BASELINE",
+    "workflow": "repository_steward"
+  },
+  "model_attempts": [
+    {
+      "provider": "ollama",
+      "model": "mistral:latest",
+      "started": 1795960219,
+      "input_tokens": 153,
+      "output_tokens": 38,
+      "prompt_hash": "750e21fba64ca53e3f7d9777c06041567ce6fbf4d853d3ad1e536aad4362ceb5"
+    }
+  ],
+  "ledger": [],
+  "approved_case": {
+    "id": "project-updates",
+    "source_mode": "live_repo",
+    "contract": {
+      "schema_version": 1,
+      "mode": "repository_steward",
+      "mission": null,
+      "repository": {
+        "slug": "octocat/Hello-World",
+        "window": 1
+      },
+      "objective": "Observe the approved public sample for the local integration smoke.",
+      "materiality_keyword": "*",
+      "interval_seconds": 65,
+      "source_policy": {
+        "grant_expires_at": 1795960818,
+        "required_sources": [
+          "github"
+        ],
+        "allowed_tools": [
+          "github_read"
+        ]
+      },
+      "output": "repository_summary",
+      "verification": "exact_excerpt_and_coverage",
+      "activation": "explicit",
+      "report_detail": "standard",
+      "baseline_behavior": "summarize_current",
+      "external_mutation": "forbidden",
+      "limits": {
+        "max_tasks": 8,
+        "max_parallel": 3,
+        "max_model_calls": 1,
+        "max_retries_per_task": 1,
+        "deadline_seconds": 240,
+        "budget_microusd": 0
+      },
+      "hosted_model": "mistral:latest",
+      "provider": "ollama"
+    },
+    "snapshots": [],
+    "previous": {},
+    "provider_fault": "none"
+  },
+  "rubric": "exact_excerpt_and_coverage_v1",
+  "source_tree_sha256": "da5a2183fbb8ab5be10e1fe21092c553a50a7eabb5f8147ce317533e9585d02f"
+}

@@ -1,0 +1,192 @@
+{
+  "id": "aa3a5fafab474dde9a57f6ef3cbce488",
+  "contract_id": "a9ac30b563de4ef79f7f36b146f7c2b2",
+  "version": 1,
+  "slot": "manual/one-shot",
+  "state": "VERIFIED",
+  "deadline": 1795960242,
+  "attempts": [
+    {
+      "node": "read_0",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795960002,
+      "ended": 1795960004
+    },
+    {
+      "node": "read_1",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795960002,
+      "ended": 1795960004
+    },
+    {
+      "node": "draft",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795960004,
+      "ended": 1795960006
+    },
+    {
+      "node": "verify",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795960006,
+      "ended": 1795960006
+    }
+  ],
+  "report": {
+    "baseline_sources": [],
+    "case": "inventory-choice",
+    "contract_sha256": "69716a1dc4562c91a374b85aaa6dfac1cfdc90f220b5552e498338c672f82dcb",
+    "cost_microusd": 0,
+    "coverage": [
+      {
+        "observed_at": "2026-11-29T13:46:42Z",
+        "reason": null,
+        "source": "sqlite",
+        "status": "ok"
+      },
+      {
+        "observed_at": "2026-11-29T13:46:42Z",
+        "reason": null,
+        "source": "postgresql",
+        "status": "ok"
+      }
+    ],
+    "evidence": [
+      {
+        "content_hash": "0e6cb077334bd5d1e302110c5a02e4b79dd385b03a9d536bd6341dbddc50d5c6",
+        "excerpt": "only one simultaneous write transaction",
+        "id": "sqlite/locking",
+        "item": "locking",
+        "observed_at": "2026-11-29T13:46:42Z",
+        "source": "sqlite",
+        "uri": "https://www.sqlite.org/lang_transaction.html"
+      },
+      {
+        "content_hash": "4e9679674810576e449420a4b64956de9db0c7dc61802b24dc1209a0a794059d",
+        "excerpt": "they block only writers and lockers to the same row",
+        "id": "postgresql/locking",
+        "item": "locking",
+        "observed_at": "2026-11-29T13:46:42Z",
+        "source": "postgresql",
+        "uri": "https://www.postgresql.org/docs/current/explicit-locking.html"
+      }
+    ],
+    "findings": [
+      {
+        "evidence_id": "sqlite/locking",
+        "text": "only one simultaneous write transaction"
+      },
+      {
+        "evidence_id": "postgresql/locking",
+        "text": "they block only writers and lockers to the same row"
+      }
+    ],
+    "issues": [],
+    "limitations": [
+      "Assessments use the declared rubric. Criteria have equal weight. Performance claims require a workload experiment."
+    ],
+    "matrix": [
+      {
+        "assessment": "fails",
+        "criterion": "independent_row_writes",
+        "evidence": [
+          "sqlite/locking"
+        ],
+        "option": "sqlite"
+      },
+      {
+        "assessment": "meets",
+        "criterion": "independent_row_writes",
+        "evidence": [
+          "postgresql/locking"
+        ],
+        "option": "postgresql"
+      }
+    ],
+    "mode": "live_docs",
+    "model_attempts": [
+      {
+        "input_tokens": 75,
+        "model": "mistral:latest",
+        "output_tokens": 88,
+        "prompt_hash": "04c1e39e6f35a94b91ea1428f14aa4e1fa00d249c42f01c9539fdd7287f25496",
+        "provider": "ollama",
+        "started": 1795960004
+      }
+    ],
+    "provider": "ollama",
+    "recommendation": "Under the declared criteria, postgresql meets the most requirements.",
+    "report_detail": "standard",
+    "snapshot_sha256": "914c3e065422e303a7b1c01f8f9b0bb06c72370d66470cdcc86757f128ea9046",
+    "status": "VERIFIED",
+    "workflow": "decision_mission",
+    "workload": "Two inventory writers update independent rows."
+  },
+  "model_attempts": [
+    {
+      "provider": "ollama",
+      "model": "mistral:latest",
+      "started": 1795960004,
+      "input_tokens": 75,
+      "output_tokens": 88,
+      "prompt_hash": "04c1e39e6f35a94b91ea1428f14aa4e1fa00d249c42f01c9539fdd7287f25496"
+    }
+  ],
+  "ledger": [],
+  "approved_case": {
+    "id": "inventory-choice",
+    "source_mode": "live_docs",
+    "contract": {
+      "schema_version": 1,
+      "mode": "decision_mission",
+      "mission": {
+        "workload": "Two inventory writers update independent rows.",
+        "options": [
+          "sqlite",
+          "postgresql"
+        ],
+        "criteria": [
+          "independent_row_writes"
+        ]
+      },
+      "repository": null,
+      "objective": "Observe the approved public sample for the local integration smoke.",
+      "materiality_keyword": "*",
+      "interval_seconds": 65,
+      "source_policy": {
+        "grant_expires_at": 1795960602,
+        "required_sources": [
+          "sqlite",
+          "postgresql"
+        ],
+        "allowed_tools": [
+          "docs_read"
+        ]
+      },
+      "output": "comparison_matrix",
+      "verification": "exact_excerpt_and_coverage",
+      "activation": "explicit",
+      "report_detail": "standard",
+      "baseline_behavior": "summarize_current",
+      "external_mutation": "forbidden",
+      "limits": {
+        "max_tasks": 8,
+        "max_parallel": 3,
+        "max_model_calls": 1,
+        "max_retries_per_task": 1,
+        "deadline_seconds": 240,
+        "budget_microusd": 0
+      },
+      "hosted_model": "mistral:latest",
+      "provider": "ollama"
+    },
+    "snapshots": [],
+    "previous": {},
+    "provider_fault": "none"
+  },
+  "rubric": "exact_excerpt_and_coverage_v1",
+  "source_tree_sha256": "825b90674790ba177f156c80fe566932f6328d010c89d4f444505b8a123baf03"
+}

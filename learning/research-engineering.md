@@ -1,0 +1,11 @@
+# Research engineering through the personal pilot
+
+**Constrained generation.** Follow draft.assisted_draft from a local natural-language objective through schema-constrained generation and Pydantic validation. A transformer predicts tokens conditional on earlier tokens. A schema restricts legal output strings; the user still owns source authority and activation. Explain why a syntactically valid list can contain an invalid index. Decode the same prompt with a changed ordering and predict what could change.
+
+**Selection and supervision.** In brief.prioritize the score is a weighted count of matched research concepts in titles and abstracts. This is a transparent relevance heuristic. Label ten future items yourself before looking at their ranks. Compute precision at five, label disagreement and coverage of each project. Distinguish source-window recall from ranking precision. Record a useful item that the bounded window might miss.
+
+**Uncertainty and evaluation.** Compare calibration, selective risk and abstention. For a confidence threshold, coverage is the fraction accepted; selective risk is the error rate among accepted results. A method that abstains on everything has zero coverage and undefined selective risk. Plot a risk–coverage curve on development cases, then freeze the rule. A resolved citation verifies provenance; establishing scientific validity requires checking methods, controls, statistical uncertainty and distribution shift.
+
+**Resource allocation.** In the frozen selection pilot both adaptive validation failures involved one eligible record. Derive the information gained by ranking a singleton. Distinguish the cost of extracting facts, deciding whether to escalate and ordering findings. Design an ablation varying only the routing decision, keep the validation diagnosis separate from held-out scoring, and report signed active time alongside quality.
+
+**Portfolio walkthrough.** Open the real daily Radar run, select a preprint, identify the authors’ actual words, then separate the suggested exercise from the authors’ claims. Demonstrate the local compiler artifact, a changed GitHub poll followed by a quiet poll, and the independent JSON/JSONL mission. Finish with the 4/6 versus 6/6 negative validation result and explain which evidence still requires a human.

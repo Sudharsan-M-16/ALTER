@@ -1,0 +1,25 @@
+{
+  "id": "steward-08",
+  "family": "steward_compiler",
+  "variant": "A",
+  "expected": {
+    "ids": [
+      "aux_compiler/second"
+    ],
+    "status": "PARTIAL"
+  },
+  "status": "UNKNOWN",
+  "success": false,
+  "findings": [],
+  "attempts": [
+    {
+      "prompt_sha256": "211a64cc5ba5a577fbbb41c8ffdc6cc66e0d154d33e97c43f95911fa9bf0a315",
+      "input_tokens": 122,
+      "output_tokens": 49
+    }
+  ],
+  "fee_microusd": 0,
+  "error": "ValueError",
+  "reason": "invalid_selection",
+  "elapsed_seconds": 1.1194
+}

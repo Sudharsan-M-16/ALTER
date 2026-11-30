@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+*.egg-info/
+build/
+dist/
+artifacts/
+*.sqlite*
+.env
+.env.*
+!.env.example
+node_modules/
+

@@ -1,0 +1,199 @@
+{
+  "case": {
+    "id": "inventory-choice",
+    "source_mode": "live_docs",
+    "contract": {
+      "schema_version": 1,
+      "mode": "decision_mission",
+      "mission": {
+        "workload": "Append one independent event per line without rewriting previous events",
+        "options": [
+          "json",
+          "jsonl"
+        ],
+        "criteria": [
+          "line_delimited_records"
+        ]
+      },
+      "repository": null,
+      "objective": "Choose a format for an append-only event log",
+      "materiality_keyword": "*",
+      "interval_seconds": 86400,
+      "source_policy": {
+        "grant_expires_at": 1796035870,
+        "required_sources": [
+          "json",
+          "jsonl"
+        ],
+        "allowed_tools": [
+          "docs_read"
+        ]
+      },
+      "output": "comparison_matrix",
+      "verification": "exact_excerpt_and_coverage",
+      "activation": "explicit",
+      "report_detail": "standard",
+      "baseline_behavior": "record_only",
+      "external_mutation": "forbidden",
+      "limits": {
+        "max_tasks": 8,
+        "max_parallel": 3,
+        "max_model_calls": 1,
+        "max_retries_per_task": 1,
+        "deadline_seconds": 60,
+        "budget_microusd": 0
+      },
+      "hosted_model": "mistral:latest",
+      "provider": "ollama"
+    },
+    "snapshots": [],
+    "previous": {},
+    "provider_fault": "none"
+  },
+  "run": {
+    "id": "95bf87fa248d4132beace9d04496034a",
+    "contract_id": "2c4e54d5ea3a4445b71eed6553c125f2",
+    "version": 1,
+    "slot": "manual/file-format",
+    "state": "VERIFIED",
+    "deadline": 1796035330,
+    "attempts": [
+      {
+        "node": "read_0",
+        "attempt": 1,
+        "state": "DONE",
+        "started": 1796035270,
+        "ended": 1796035270
+      },
+      {
+        "node": "read_1",
+        "attempt": 1,
+        "state": "DONE",
+        "started": 1796035270,
+        "ended": 1796035270
+      },
+      {
+        "node": "draft",
+        "attempt": 1,
+        "state": "DONE",
+        "started": 1796035270,
+        "ended": 1796035271
+      },
+      {
+        "node": "verify",
+        "attempt": 1,
+        "state": "DONE",
+        "started": 1796035271,
+        "ended": 1796035271
+      }
+    ],
+    "report": {
+      "baseline_sources": [],
+      "case": "inventory-choice",
+      "contract_sha256": "1da7e25102751e4422079a6e891ce8106c1f05e3ebfa385d7d35a72678ae134c",
+      "cost_microusd": 0,
+      "coverage": [
+        {
+          "observed_at": "2026-11-30T10:41:10Z",
+          "reason": null,
+          "source": "json",
+          "status": "ok"
+        },
+        {
+          "observed_at": "2026-11-30T10:41:10Z",
+          "reason": null,
+          "source": "jsonl",
+          "status": "ok"
+        }
+      ],
+      "evidence": [
+        {
+          "content_hash": "9e08644eccfa37aceb833161265220699115dadb5baa21dc090ad198a91fa953",
+          "excerpt": "JSON is not a framed protocol",
+          "id": "json/framing",
+          "item": "framing",
+          "observed_at": "2026-11-30T10:41:10Z",
+          "source": "json",
+          "uri": "https://docs.python.org/3/library/json.html"
+        },
+        {
+          "content_hash": "a5ee143562d04e568bd3398b6ec86c3d0f27d1d83da11c3626dca31228ea44fa",
+          "excerpt": "Each Line is a Valid JSON Value",
+          "id": "jsonl/framing",
+          "item": "framing",
+          "observed_at": "2026-11-30T10:41:10Z",
+          "source": "jsonl",
+          "uri": "https://jsonlines.org/"
+        }
+      ],
+      "findings": [
+        {
+          "evidence_id": "jsonl/framing",
+          "text": "Each Line is a Valid JSON Value"
+        },
+        {
+          "evidence_id": "json/framing",
+          "text": "JSON is not a framed protocol"
+        }
+      ],
+      "issues": [],
+      "limitations": [
+        "Assessments use the declared rubric. Criteria have equal weight.",
+        "Performance claims require a workload experiment."
+      ],
+      "matrix": [
+        {
+          "assessment": "fails",
+          "criterion": "line_delimited_records",
+          "evidence": [
+            "json/framing"
+          ],
+          "option": "json"
+        },
+        {
+          "assessment": "meets",
+          "criterion": "line_delimited_records",
+          "evidence": [
+            "jsonl/framing"
+          ],
+          "option": "jsonl"
+        }
+      ],
+      "mode": "live_docs",
+      "model_attempts": [
+        {
+          "input_tokens": 73,
+          "model": "mistral:latest",
+          "output_tokens": 38,
+          "prompt_hash": "b44002ea9335fcf4c068358d47ae680641ea3c13a302338809be0f92d70712c4",
+          "provider": "ollama",
+          "started": 1796035270
+        }
+      ],
+      "provider": "ollama",
+      "recommendation": "Under the declared criteria, jsonl meets the most requirements.",
+      "report_detail": "standard",
+      "route_reasons": {
+        "read": "Independent approved sources can be observed concurrently.",
+        "synthesize": "Bounded inference ranks material observations.",
+        "verify": "Exact excerpt, citation and coverage checks run in code."
+      },
+      "snapshot_sha256": "617377115ae04590c7fcb9171d1af81f7052b6bc8e3bc125cb7d1628d605cc25",
+      "status": "VERIFIED",
+      "workflow": "decision_mission",
+      "workload": "Append one independent event per line without rewriting previous events"
+    },
+    "attention": [],
+    "model_attempts": [
+      {
+        "provider": "ollama",
+        "model": "mistral:latest",
+        "started": 1796035270,
+        "input_tokens": 73,
+        "output_tokens": 38,
+        "prompt_hash": "b44002ea9335fcf4c068358d47ae680641ea3c13a302338809be0f92d70712c4"
+      }
+    ],
+    "ledger": []
+  }
+}

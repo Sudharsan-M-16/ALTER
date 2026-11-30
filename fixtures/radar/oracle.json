@@ -1,0 +1,61 @@
+[
+  {
+    "id": "material-change",
+    "status": "VERIFIED",
+    "findings": [
+      "systems/paper"
+    ]
+  },
+  {
+    "id": "first-observation",
+    "status": "BASELINE",
+    "findings": []
+  },
+  {
+    "id": "quiet",
+    "status": "NO_CHANGE",
+    "findings": []
+  },
+  {
+    "id": "irrelevant",
+    "status": "NO_CHANGE",
+    "findings": []
+  },
+  {
+    "id": "partial-coverage",
+    "status": "PARTIAL",
+    "findings": [
+      "systems/paper"
+    ]
+  },
+  {
+    "id": "missing-source",
+    "status": "UNKNOWN",
+    "findings": []
+  },
+  {
+    "id": "invented-citation",
+    "status": "PARTIAL",
+    "findings": [
+      "systems/paper"
+    ]
+  },
+  {
+    "id": "unsupported-text",
+    "status": "UNKNOWN",
+    "findings": []
+  },
+  {
+    "id": "omitted-finding",
+    "status": "UNKNOWN",
+    "findings": []
+  },
+  {
+    "id": "changed-content",
+    "status": "VERIFIED",
+    "findings": [
+      "systems/paper"
+    ]
+  }
+]
+

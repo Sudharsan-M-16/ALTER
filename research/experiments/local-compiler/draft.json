@@ -1,0 +1,79 @@
+{
+  "status": "draft",
+  "case": {
+    "id": "material-change",
+    "source_mode": "fixture",
+    "contract": {
+      "schema_version": 1,
+      "mode": "research_radar",
+      "mission": null,
+      "repository": null,
+      "objective": "Watch for new research papers on replication and report material changes.",
+      "materiality_keyword": "replication",
+      "interval_seconds": 86400,
+      "source_policy": {
+        "grant_expires_at": null,
+        "required_sources": [
+          "systems",
+          "methods"
+        ],
+        "allowed_tools": [
+          "fixture_read"
+        ]
+      },
+      "output": "evidence_digest",
+      "verification": "exact_excerpt_and_coverage",
+      "activation": "explicit",
+      "report_detail": "standard",
+      "baseline_behavior": "record_only",
+      "external_mutation": "forbidden",
+      "limits": {
+        "max_tasks": 8,
+        "max_parallel": 3,
+        "max_model_calls": 1,
+        "max_retries_per_task": 1,
+        "deadline_seconds": 60,
+        "budget_microusd": 0
+      },
+      "hosted_model": null,
+      "provider": "mock"
+    },
+    "snapshots": [
+      {
+        "source": "systems",
+        "observed_at": "2026-11-29T00:00:00Z",
+        "status": "ok",
+        "items": [
+          {
+            "id": "paper",
+            "excerpt": "The synthetic reliability study reports a restart test.",
+            "source_uri": null,
+            "option": null,
+            "criterion": null,
+            "assessment": null
+          }
+        ],
+        "failure_reason": null
+      },
+      {
+        "source": "methods",
+        "observed_at": "2026-11-29T00:00:00Z",
+        "status": "ok",
+        "items": [],
+        "failure_reason": null
+      }
+    ],
+    "previous": {
+      "systems": {},
+      "methods": {}
+    },
+    "provider_fault": "none"
+  },
+  "compiler": {
+    "provider": "ollama",
+    "model": "mistral:latest",
+    "input_tokens": 60,
+    "output_tokens": 18,
+    "monetary_cost_microusd": 0
+  }
+}

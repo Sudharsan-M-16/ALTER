@@ -1,0 +1,105 @@
+{
+  "id": "5679a8a80a734bd1a681bbc5b6d51eb3",
+  "contract_id": "37de2e97ca0b4c7395f4d65e831f974b",
+  "version": 1,
+  "slot": "manual/trial-1",
+  "state": "VERIFIED",
+  "deadline": 1795959525,
+  "attempts": [
+    {
+      "node": "read_0",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795959285,
+      "ended": 1795959285
+    },
+    {
+      "node": "read_1",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795959285,
+      "ended": 1795959285
+    },
+    {
+      "node": "draft",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795959285,
+      "ended": 1795959324
+    },
+    {
+      "node": "verify",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1795959324,
+      "ended": 1795959324
+    }
+  ],
+  "report": {
+    "baseline_sources": [],
+    "case": "material-change",
+    "contract_sha256": "f8d809a1170ce79580a33bc91e91d30cfb29b75dccc75e458fbb0659d2bdbded",
+    "cost_microusd": 0,
+    "coverage": [
+      {
+        "observed_at": "2026-11-29T00:00:00Z",
+        "reason": null,
+        "source": "systems",
+        "status": "ok"
+      },
+      {
+        "observed_at": "2026-11-29T00:00:00Z",
+        "reason": null,
+        "source": "methods",
+        "status": "ok"
+      }
+    ],
+    "evidence": [
+      {
+        "content_hash": "3b28a90614a7be7b2d0cc43a3c6073fb0ed94e33938b39808246aa38d3d376b0",
+        "excerpt": "The synthetic reliability study reports a restart test.",
+        "id": "systems/paper",
+        "item": "paper",
+        "observed_at": "2026-11-29T00:00:00Z",
+        "source": "systems",
+        "uri": "fixture://systems/paper"
+      }
+    ],
+    "findings": [
+      {
+        "evidence_id": "systems/paper",
+        "text": "The synthetic reliability study reports a restart test."
+      }
+    ],
+    "issues": [],
+    "limitations": [
+      "Synthetic snapshots.",
+      "Exact excerpts and keyword materiality only."
+    ],
+    "mode": "fixture",
+    "model_attempts": [
+      {
+        "input_tokens": 50,
+        "model": "mistral:latest",
+        "output_tokens": 50,
+        "prompt_hash": "3d9cb1b39be6549724dcf4c0328aacd97ca4ffb592396faf8e1100805d26f0ab",
+        "provider": "ollama",
+        "started": 1795959285
+      }
+    ],
+    "provider": "ollama",
+    "snapshot_sha256": "e2a884e7b023b7f179b7ff99e827fbbe39889fd485d4ed6bebbdef66e0e35103",
+    "status": "VERIFIED"
+  },
+  "model_attempts": [
+    {
+      "provider": "ollama",
+      "model": "mistral:latest",
+      "started": 1795959285,
+      "input_tokens": 50,
+      "output_tokens": 50,
+      "prompt_hash": "3d9cb1b39be6549724dcf4c0328aacd97ca4ffb592396faf8e1100805d26f0ab"
+    }
+  ],
+  "ledger": []
+}

@@ -1,0 +1,34 @@
+{
+  "id": "radar-08",
+  "family": "radar_data_quality",
+  "variant": "A",
+  "expected": {
+    "ids": [
+      "aux_data_quality/second"
+    ],
+    "status": "PARTIAL"
+  },
+  "status": "UNKNOWN",
+  "success": false,
+  "findings": [],
+  "attempts": [
+    {
+      "prompt_sha256": "ae9c059c86d8ff66c8d0a620d1c111123d57079cde21d518572eb60e581e4202",
+      "input_tokens": 122,
+      "output_tokens": 49
+    }
+  ],
+  "fee_microusd": 0,
+  "error": "ValueError",
+  "reason": "invalid_selection",
+  "elapsed_seconds": 5.1511,
+  "input_indices": [
+    1
+  ],
+  "output_order": [
+    1,
+    2,
+    3,
+    4
+  ]
+}

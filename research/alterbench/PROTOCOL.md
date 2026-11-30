@@ -1,0 +1,10 @@
+# Predeclared evaluation protocol
+
+Primary question from §18A: can bounded adaptive delegation reduce active human supervision and model expenditure while maintaining verified outcomes and authority? The zero-budget deployment adds a resource question: can skipping unnecessary inference reduce local or free-tier calls and tokens for the same rubric?
+
+The initial synthetic suite includes 30 cases, 10 per workflow. Source and task families stay within a single split. The generator declares expected IDs and terminal states independently of ALTER. Fixtures and ground truth are AI-authored and await human review. The manifest freezes their bytes. Keep held-out cases sealed for the final evaluation after rubric review. Development results can be used for diagnosis. A clean evaluation requires a new output directory.
+
+For the **local selection experiment**, every variant sees the same authorized snapshots, materiality rule, model, context and output limits. The final independent evidence and coverage checker is shared. A chooses deterministic eligibility and uses a bounded model for prioritization when needed. B1 uses one model call to select findings directly. B2 asks a fixed model worker per source and a synthesis worker. Record coordination calls and failures. The experiment conditions on successful contract compilation. It tests selection and resource use; full product evaluation also requires unassisted timing, contract clarification, critical escalation and recovery. Compare access policy independently with the security and crash suites.
+
+Report paired outcomes, call counts, actual input/output tokens where reported, latency, quality and failures. Unknown usage stays unknown. The local software fee is zero for all variants. A difference in cloud expenditure cannot be measured from these runs. B0 manual timing requires consent and actual active minutes including setup, review and repair. Keep it missing until collected. A separate matched Gemini arm requires an unbilled project, a verified account model, and public evidence eligible for cloud transfer. Never upload the local evaluation dataset implicitly.
+

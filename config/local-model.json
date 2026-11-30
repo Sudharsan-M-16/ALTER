@@ -1,0 +1,12 @@
+{
+  "provider": "ollama",
+  "model": "mistral:latest",
+  "requests_per_minute": 2,
+  "requests_per_day": 20,
+  "tokens_per_minute": 8192,
+  "context_tokens": 4096,
+  "output_tokens": 384,
+  "per_run_microusd": 0,
+  "daily_microusd": 0,
+  "monthly_microusd": 0
+}

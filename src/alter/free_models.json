@@ -1,0 +1,9 @@
+{
+  "source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "reviewed_at": 1795910400,
+  "review_until": 1796515200,
+  "standard_text_models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash"
+  ]
+}

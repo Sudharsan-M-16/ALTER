@@ -1,0 +1,126 @@
+{
+  "id": "a1463fcf788443cdbb1927fbbb08a25e",
+  "contract_id": "a8481a1d88ee46a8911d2c1f98558408",
+  "version": 1,
+  "slot": "utc/1796035274",
+  "state": "VERIFIED",
+  "deadline": 1796035335,
+  "attempts": [
+    {
+      "node": "read_0",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1796035275,
+      "ended": 1796035277
+    },
+    {
+      "node": "draft",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1796035277,
+      "ended": 1796035277
+    },
+    {
+      "node": "verify",
+      "attempt": 1,
+      "state": "DONE",
+      "started": 1796035277,
+      "ended": 1796035277
+    }
+  ],
+  "report": {
+    "baseline_sources": [],
+    "case": "project-updates",
+    "contract_sha256": "d3f6c1d51cfd5573a450102f4b0b991cba017c57d1506670951f9d61b89e27b2",
+    "cost_microusd": 0,
+    "coverage": [
+      {
+        "observed_at": "2026-11-30T10:41:15Z",
+        "reason": null,
+        "source": "github",
+        "status": "ok"
+      }
+    ],
+    "evidence": [
+      {
+        "content_hash": "16b32513d7ba08ec826b2681d3046610290f5e7ece3df01337e19373f254837e",
+        "excerpt": "pull #166574 (open, 2026-11-30T10:40:18Z): bump libffi and cc",
+        "id": "github/issue_166574",
+        "item": "issue_166574",
+        "observed_at": "2026-11-30T10:41:15Z",
+        "source": "github",
+        "uri": "https://github.com/rust-lang/rust/pull/166574"
+      },
+      {
+        "content_hash": "390bc23f125646ddd8c93b76460b07679591c1d926e017415367a2660806ba7c",
+        "excerpt": "issues #166740 (open, 2026-11-30T10:39:25Z): Tracking Issue for is_ok_err_or",
+        "id": "github/issue_166740",
+        "item": "issue_166740",
+        "observed_at": "2026-11-30T10:41:15Z",
+        "source": "github",
+        "uri": "https://github.com/rust-lang/rust/issues/166740"
+      },
+      {
+        "content_hash": "d5bd7ec8045983d0ee90a775ada5d30667dbd4f9b7677bcffcdbc3f9b01729b9",
+        "excerpt": "issues #166787 (open, 2026-11-30T10:39:16Z): Miscompilation at opt-level >= 2: `Option<NonZero<usize>>::map(|x| x.min(y)).unwrap_or(y)` returns `NonZeroUsize(0)` for `None` within async functions",
+        "id": "github/issue_166787",
+        "item": "issue_166787",
+        "observed_at": "2026-11-30T10:41:15Z",
+        "source": "github",
+        "uri": "https://github.com/rust-lang/rust/issues/166787"
+      },
+      {
+        "content_hash": "677224b8040d47e46cd1e3a52e1fb2a82ca3b0f65dbe5a915d4789eed26e4635",
+        "excerpt": "b2238fc4e6a5d91a6199868df5c3b75694832bd6 Auto merge of #166773 - jhpratt:rollup-GKAWCzK, r=jhpratt",
+        "id": "github/commit_b2238fc4e6a5d91a6199868df5c3b75694832bd6",
+        "item": "commit_b2238fc4e6a5d91a6199868df5c3b75694832bd6",
+        "observed_at": "2026-11-30T10:41:15Z",
+        "source": "github",
+        "uri": "https://github.com/rust-lang/rust/commit/b2238fc4e6a5d91a6199868df5c3b75694832bd6"
+      },
+      {
+        "content_hash": "e6dd3370c8440ff6a8ec5d71f35d9d80d9caf069e5f541b9bfb0fa4fcfad1f9a",
+        "excerpt": "3d1305859008f5ad4752522eb7ea0fea5d733f87 Rollup merge of #166771 - renovate-bot:renovate/github-actions, r=jieyouxu",
+        "id": "github/commit_3d1305859008f5ad4752522eb7ea0fea5d733f87",
+        "item": "commit_3d1305859008f5ad4752522eb7ea0fea5d733f87",
+        "observed_at": "2026-11-30T10:41:15Z",
+        "source": "github",
+        "uri": "https://github.com/rust-lang/rust/commit/3d1305859008f5ad4752522eb7ea0fea5d733f87"
+      },
+      {
+        "content_hash": "dcedbb2dfc57183928a54508c16ac174ebdaba1f5688b0c9dbd5247c8da5eacf",
+        "excerpt": "05577122cfd2cc44efaff405c9dfa1f9671f1b80 Rollup merge of #166664 - dhanush0x96c:tidy-ignore-ui-test-check, r=jieyouxu",
+        "id": "github/commit_05577122cfd2cc44efaff405c9dfa1f9671f1b80",
+        "item": "commit_05577122cfd2cc44efaff405c9dfa1f9671f1b80",
+        "observed_at": "2026-11-30T10:41:15Z",
+        "source": "github",
+        "uri": "https://github.com/rust-lang/rust/commit/05577122cfd2cc44efaff405c9dfa1f9671f1b80"
+      }
+    ],
+    "findings": [
+      {
+        "evidence_id": "github/issue_166574",
+        "text": "pull #166574 (open, 2026-11-30T10:40:18Z): bump libffi and cc"
+      }
+    ],
+    "issues": [],
+    "limitations": [
+      "Scope is the contract's bounded observation window of issues, PRs and commits."
+    ],
+    "mode": "live_repo",
+    "provider": "deterministic-extractive-v1",
+    "report_detail": "standard",
+    "repository": "rust-lang/rust",
+    "route_reasons": {
+      "read": "Independent approved sources can be observed concurrently.",
+      "synthesize": "Deterministic selection satisfies this evidence check.",
+      "verify": "Exact excerpt, citation and coverage checks run in code."
+    },
+    "snapshot_sha256": "c286d990f8188c1d01c2c72493bd871e2f86f74a17f06fc3e302e94f1b6b114d",
+    "status": "VERIFIED",
+    "workflow": "repository_steward"
+  },
+  "attention": [],
+  "model_attempts": [],
+  "ledger": []
+}
