@@ -1,5 +1,9 @@
 # Implemented architecture
 
+Source reads carry sanitized failure categories. A valid Retry-After on a retriable response can extend the persisted source cooldown. A retry still requires time before both the deadline and grant expiry. HTTP 403 yields actionable unavailable coverage. The current worker's source slots are per source or repository; arXiv deployments with multiple simultaneous subscriptions must also enforce the provider's aggregate single-connection rule.
+
+Reading cards annotate title and abstract topic signals separately and use curated, concept-specific learning cues. The reading-card enrichment never controls ranking or approval. The public ranking and route probes run offline from versioned snapshots and access only loopback models for inference.
+
 The optional compile-local CLI accepts a natural-language objective and issues one schema-constrained call to the configured local Ollama model. Only template identity and a verbatim keyword can be proposed; the compiler emits an inert draft and reserves local quota. The live documentation registry now includes JSON and JSON Lines framing. The personal Radar profile uses one vetted arXiv Atom query, author metadata, abstract fingerprints, deterministic project-weighted term matches and at most five reading notes. A changed abstract can trigger a finding even with an unchanged title. Evidence text and editorial study suggestions remain distinguishable in each card.
 
 The zero-spend deployment tracks explicit human time observations separately from elapsed machine time. Users may record actual seconds on a run. Unmeasured categories remain unobserved. A single eligible item is rendered directly; ranking it requires no inference. Deleting a responsibility removes its private history while retaining anonymous rate-limit counts until the rolling window expires.

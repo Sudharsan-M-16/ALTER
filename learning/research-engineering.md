@@ -1,5 +1,7 @@
 # Research engineering through the personal pilot
 
+**Public snapshot lab.** In research/ranking/public_compare.py, compute one BM25 term weight, one cosine score and one RRF score for the same paper. Recompute precision and nDCG for the single valid Mistral run, then include all invalid runs as zero and compare the conclusions. Distinguish candidate-window recall from recall against all research that the user might value. In research/alterbench/routing_probe.py, trace why deterministic coverage remains useful even when a fan-out stage fails.
+
 **Ranking exercise.** Reproduce research/ranking/compare.py and compute DCG by hand for one five-item permutation. Explain why BM25 can miss a paraphrase, how cosine similarity changes that comparison, and how the proxy judgments and top-five exposure bias affect the result. Compare model latency with the information gained by reranking a singleton. Use research/ranking/README.md for the primary papers and experiment limits.
 
 **Constrained generation.** Follow draft.assisted_draft from a local natural-language objective through schema-constrained generation and Pydantic validation. A transformer predicts tokens conditional on earlier tokens. A schema restricts legal output strings; the user still owns source authority and activation. Explain why a syntactically valid list can contain an invalid index. Decode the same prompt with a changed ordering and predict what could change.

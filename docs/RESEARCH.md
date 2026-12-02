@@ -1,5 +1,11 @@
 # Research record
 
+## Second local experiment batch
+
+The ranking comparison now includes five routes on 40 public titles from the captured pilot window. The five AI-authored proxy queries were specified before running the ranking methods. BM25 scored .910 mean nDCG@5, relative to .861 for reciprocal rank fusion and .844 for local all-MiniLM embeddings. Mistral produced one valid ranking across five requests. The raw failures and prototype baseline remain available. See research/ranking/README.md for recall, project coverage and cost-of-computation limits.
+
+The separate routing permutations probe reordered four development cases and compared deterministic, frozen adaptive, direct and fixed-branch selection on identical evidence. Results were 4/4 at zero calls, 3/4 at three calls, 3/4 at four calls, and 2/4 at ten calls respectively. The frozen adaptive route again lost a singleton partial case to invalid indices. Fixed branches failed both the quiet and singleton cases. All routes got the two-option and conflicting-evidence missions correct because verification applied the same declared rubric. This supports bypassing inference for rule-defined filtering and keeping verification independent. It cannot answer whether multiple inference workers improve ambiguous research tasks. Use `python research/alterbench/routing_probe.py --out /tmp/alter-routing-new.json` to reproduce. The sealed split was untouched.
+
 ## AI-assisted label and delegation audit · 2 December 2026
 
 The audit independently implemented rules for source coverage, changed evidence, mission conflicts and decision ties. It agreed with the frozen states and evidence IDs on 24/24 development and validation scenarios. Three diagnostic direct-model calls with local mistral:latest also agreed on the selected cases. The two partial-coverage labels count verified findings despite one unavailable source. Mission ties and uncertain cells require human decisions. The labels are determinate under the stated synthetic rubric, while real materiality and partial usefulness remain judgment calls.

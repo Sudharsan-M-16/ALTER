@@ -26,14 +26,51 @@ TRACKS = {
     ),
 }
 
+STUDY_CUES = {
+    "calibration": (
+        "Separate calibration error from discrimination and coverage.",
+        "Reproduce one reliability plot and compare calibration by acquisition site.",
+    ),
+    "abstention": (
+        "Review selective risk, coverage and conditional error.",
+        "Sweep an abstention threshold, report the risk–coverage curve, and check whether it survives a distribution shift.",
+    ),
+    "distribution shift": (
+        "Distinguish covariate shift from a change in the outcome mechanism.",
+        "Define one environment as unseen and compare performance and confidence across environments.",
+    ),
+    "retrieval-augmented": (
+        "Review retrieval recall and conditional generation with fixed evidence.",
+        "Swap the retrieved evidence while holding the generator fixed to isolate retrieval errors from reasoning errors.",
+    ),
+    "numerical reasoning": (
+        "Review unit consistency, rounding and source attribution.",
+        "Recompute one claim from the original source values and trace any error to extraction, arithmetic or presentation.",
+    ),
+    "verification": (
+        "Distinguish provenance checks from evidence that entails a claim.",
+        "Compare accepted and rejected claims under the same rubric, including a plausible claim with an invalid citation.",
+    ),
+    "delegation": (
+        "Review opportunity cost and decision rules under a fixed resource budget.",
+        "Compare the same case with a deterministic route and one model route. Track verification errors and review time.",
+    ),
+    "evaluation": (
+        "Distinguish the unit of analysis, measurement uncertainty and leakage.",
+        "Pick one reported metric and re-score the same cases under a clearly stated alternative rubric.",
+    ),
+}
+
 
 def fingerprint(item):
     data = item.excerpt if not item.abstract else item.excerpt + "\n" + item.abstract
     return hashlib.sha256(data.encode()).hexdigest()
 
 
-def matches(item):
-    body = (item.excerpt + " " + item.abstract).casefold()
+def matches(item, *, title_only=False):
+    body = (
+        item.excerpt if title_only else item.excerpt + " " + item.abstract
+    ).casefold()
     return {
         track: [term for term in words.split(",") if term in body]
         for track, (words, _, _) in TRACKS.items()
@@ -68,6 +105,15 @@ def cards(case, accepted):
         i = items[key]
         hits = {k: v for k, v in matches(i).items() if v}
         track = next(iter(hits))
+        title_hits = matches(i, title_only=True)
+        title_tracks = [name for name in hits if title_hits[name]]
+        abstract_tracks = [name for name in hits if name not in title_tracks]
+        concepts = sorted({term for terms in hits.values() for term in terms})
+        focus = next(
+            (cue for cue in STUDY_CUES if any(cue in term for term in hits[track])),
+            None,
+        )
+        prerequisites, activity = STUDY_CUES[focus] if focus else TRACKS[track][1:]
         sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", i.abstract)
         contribution = next(
             (
@@ -92,11 +138,25 @@ def cards(case, accepted):
                 "problem_context": sentences[0],
                 "reported_contribution": contribution
                 or "No explicit contribution sentence extracted; inspect the paper.",
-                "concepts": sorted({t for terms in hits.values() for t in terms}),
+                "concepts": concepts,
                 "relevance": list(hits),
-                "why_read": "Connects " + ", ".join(hits[track]) + " to " + track + ".",
-                "prerequisites": TRACKS[track][1],
-                "activity": TRACKS[track][2],
+                "why_read": " ".join(
+                    (
+                        [f"Title signals: {', '.join(title_tracks)}."]
+                        if title_tracks
+                        else []
+                    )
+                    + (
+                        [f"Abstract-only signals: {', '.join(abstract_tracks)}."]
+                        if abstract_tracks
+                        else []
+                    )
+                    + [
+                        f"Check how the work uses {', '.join(hits[track])}. Topic overlap is a reading lead."
+                    ]
+                ),
+                "prerequisites": prerequisites,
+                "activity": activity,
                 "limitations": "Methods, empirical claims and generalization have not been independently checked.",
                 "reading_priority": priority,
             }

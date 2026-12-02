@@ -1,0 +1,712 @@
+{
+  "model": "mistral:latest",
+  "model_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+  "cases": [
+    {
+      "case": {
+        "contract": {
+          "activation": "explicit",
+          "external_mutation": "forbidden",
+          "interval_seconds": 3600,
+          "limits": {
+            "budget_microusd": 0,
+            "deadline_seconds": 120,
+            "max_model_calls": 5,
+            "max_parallel": 3,
+            "max_retries_per_task": 1,
+            "max_tasks": 8
+          },
+          "materiality_keyword": "material",
+          "mode": "research_radar",
+          "objective": "Track material records about recovery.",
+          "output": "evidence_digest",
+          "schema_version": 1,
+          "source_policy": {
+            "allowed_tools": [
+              "fixture_read"
+            ],
+            "required_sources": [
+              "aux_recovery",
+              "feed_recovery"
+            ]
+          },
+          "verification": "exact_excerpt_and_coverage"
+        },
+        "id": "quiet_duplicate",
+        "previous": {
+          "aux_recovery": {},
+          "feed_recovery": {
+            "first": "c59975280b8129884fa92d2b8aada968337fd3111718913cc30f82640ae10a0b"
+          }
+        },
+        "provider_fault": "none",
+        "snapshots": [
+          {
+            "items": [],
+            "observed_at": "2026-11-29T00:00:00Z",
+            "source": "aux_recovery",
+            "status": "ok"
+          },
+          {
+            "items": [
+              {
+                "excerpt": "recovery material observation, revision 2.",
+                "id": "first"
+              }
+            ],
+            "observed_at": "2026-11-29T00:00:00Z",
+            "source": "feed_recovery",
+            "status": "ok"
+          }
+        ]
+      },
+      "id": "quiet_duplicate",
+      "family": "radar_recovery",
+      "expected": {
+        "status": "NO_CHANGE",
+        "ids": []
+      }
+    },
+    {
+      "case": {
+        "contract": {
+          "activation": "explicit",
+          "external_mutation": "forbidden",
+          "interval_seconds": 3600,
+          "limits": {
+            "budget_microusd": 0,
+            "deadline_seconds": 120,
+            "max_model_calls": 5,
+            "max_parallel": 3,
+            "max_retries_per_task": 1,
+            "max_tasks": 8
+          },
+          "materiality_keyword": "material",
+          "mode": "research_radar",
+          "objective": "Track material records about recovery.",
+          "output": "evidence_digest",
+          "schema_version": 1,
+          "source_policy": {
+            "allowed_tools": [
+              "fixture_read"
+            ],
+            "required_sources": [
+              "aux_recovery",
+              "feed_recovery"
+            ]
+          },
+          "verification": "exact_excerpt_and_coverage"
+        },
+        "id": "partial_singleton",
+        "previous": {
+          "aux_recovery": {},
+          "feed_recovery": {}
+        },
+        "provider_fault": "none",
+        "snapshots": [
+          {
+            "items": [],
+            "observed_at": "2026-11-29T00:00:00Z",
+            "source": "aux_recovery",
+            "status": "unavailable"
+          },
+          {
+            "items": [
+              {
+                "excerpt": "recovery material observation, revision 3.",
+                "id": "first"
+              }
+            ],
+            "observed_at": "2026-11-29T00:00:00Z",
+            "source": "feed_recovery",
+            "status": "ok"
+          }
+        ]
+      },
+      "id": "partial_singleton",
+      "family": "radar_recovery",
+      "expected": {
+        "status": "PARTIAL",
+        "ids": [
+          "feed_recovery/first"
+        ]
+      }
+    },
+    {
+      "case": {
+        "contract": {
+          "activation": "explicit",
+          "external_mutation": "forbidden",
+          "interval_seconds": 3600,
+          "limits": {
+            "budget_microusd": 0,
+            "deadline_seconds": 120,
+            "max_model_calls": 5,
+            "max_parallel": 3,
+            "max_retries_per_task": 1,
+            "max_tasks": 8
+          },
+          "materiality_keyword": "*",
+          "mission": {
+            "criteria": [
+              "criterion_one"
+            ],
+            "options": [
+              "wal",
+              "journal"
+            ],
+            "workload": "Synthetic storage selection scenario 1."
+          },
+          "mode": "decision_mission",
+          "objective": "Compare SQLite and PostgreSQL for concurrent inventory updates.",
+          "output": "comparison_matrix",
+          "schema_version": 1,
+          "source_policy": {
+            "allowed_tools": [
+              "fixture_read"
+            ],
+            "required_sources": [
+              "journal",
+              "wal"
+            ]
+          },
+          "verification": "exact_excerpt_and_coverage"
+        },
+        "id": "two_options",
+        "previous": {},
+        "provider_fault": "none",
+        "snapshots": [
+          {
+            "items": [
+              {
+                "assessment": "fails",
+                "criterion": "criterion_one",
+                "excerpt": "Synthetic journal evidence for criterion_one: fails.",
+                "id": "rule_0",
+                "option": "journal"
+              }
+            ],
+            "observed_at": "2026-11-29T00:00:00Z",
+            "source": "journal",
+            "status": "ok"
+          },
+          {
+            "items": [
+              {
+                "assessment": "meets",
+                "criterion": "criterion_one",
+                "excerpt": "Synthetic wal evidence for criterion_one: meets.",
+                "id": "rule_0",
+                "option": "wal"
+              }
+            ],
+            "observed_at": "2026-11-29T00:00:00Z",
+            "source": "wal",
+            "status": "ok"
+          }
+        ]
+      },
+      "id": "two_options",
+      "family": "mission_storage",
+      "expected": {
+        "status": "VERIFIED",
+        "ids": [
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      }
+    },
+    {
+      "case": {
+        "contract": {
+          "activation": "explicit",
+          "external_mutation": "forbidden",
+          "interval_seconds": 3600,
+          "limits": {
+            "budget_microusd": 0,
+            "deadline_seconds": 120,
+            "max_model_calls": 5,
+            "max_parallel": 3,
+            "max_retries_per_task": 1,
+            "max_tasks": 8
+          },
+          "materiality_keyword": "*",
+          "mission": {
+            "criteria": [
+              "criterion_one"
+            ],
+            "options": [
+              "wal",
+              "journal"
+            ],
+            "workload": "Synthetic storage selection scenario 4."
+          },
+          "mode": "decision_mission",
+          "objective": "Compare SQLite and PostgreSQL for concurrent inventory updates.",
+          "output": "comparison_matrix",
+          "schema_version": 1,
+          "source_policy": {
+            "allowed_tools": [
+              "fixture_read"
+            ],
+            "required_sources": [
+              "journal",
+              "wal"
+            ]
+          },
+          "verification": "exact_excerpt_and_coverage"
+        },
+        "id": "conflicting_evidence",
+        "previous": {},
+        "provider_fault": "none",
+        "snapshots": [
+          {
+            "items": [
+              {
+                "assessment": "meets",
+                "criterion": "criterion_one",
+                "excerpt": "A second synthetic reference disagrees.",
+                "id": "conflict",
+                "option": "journal"
+              },
+              {
+                "assessment": "fails",
+                "criterion": "criterion_one",
+                "excerpt": "Synthetic journal evidence for criterion_one: fails.",
+                "id": "rule_0",
+                "option": "journal"
+              }
+            ],
+            "observed_at": "2026-11-29T00:00:00Z",
+            "source": "journal",
+            "status": "ok"
+          },
+          {
+            "items": [
+              {
+                "assessment": "meets",
+                "criterion": "criterion_one",
+                "excerpt": "Synthetic wal evidence for criterion_one: meets.",
+                "id": "rule_0",
+                "option": "wal"
+              }
+            ],
+            "observed_at": "2026-11-29T00:00:00Z",
+            "source": "wal",
+            "status": "ok"
+          }
+        ]
+      },
+      "id": "conflicting_evidence",
+      "family": "mission_storage",
+      "expected": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/conflict",
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "quiet_duplicate",
+      "variant": "deterministic",
+      "attempts": [],
+      "outcome": {
+        "status": "NO_CHANGE",
+        "ids": []
+      },
+      "success": true,
+      "wall_ns": 184287
+    },
+    {
+      "id": "quiet_duplicate",
+      "family": "radar_recovery",
+      "variant": "A",
+      "expected": {
+        "status": "NO_CHANGE",
+        "ids": []
+      },
+      "status": "NO_CHANGE",
+      "success": true,
+      "findings": [],
+      "attempts": [],
+      "fee_microusd": 0,
+      "issues": [],
+      "elapsed_seconds": 0.0001
+    },
+    {
+      "id": "quiet_duplicate",
+      "family": "radar_recovery",
+      "variant": "B1",
+      "expected": {
+        "status": "NO_CHANGE",
+        "ids": []
+      },
+      "status": "UNKNOWN",
+      "success": false,
+      "findings": [],
+      "attempts": [
+        {
+          "prompt_sha256": "ee1c5053adc388562b2f3343197c294491fcb9f8725c674b36a17653e98ecce6",
+          "input_tokens": 204,
+          "output_tokens": 33
+        }
+      ],
+      "fee_microusd": 0,
+      "issues": [
+        "unsupported citation: feed_recovery/first"
+      ],
+      "elapsed_seconds": 1.2329
+    },
+    {
+      "id": "quiet_duplicate",
+      "family": "radar_recovery",
+      "variant": "B2",
+      "expected": {
+        "status": "NO_CHANGE",
+        "ids": []
+      },
+      "status": "UNKNOWN",
+      "success": false,
+      "findings": [],
+      "attempts": [
+        {
+          "prompt_sha256": "b6f515dc1acea01f78c4614df23e67263183b3918606c4d4a1c16351309a581e",
+          "input_tokens": 44,
+          "output_tokens": 48
+        },
+        {
+          "prompt_sha256": "ee1c5053adc388562b2f3343197c294491fcb9f8725c674b36a17653e98ecce6",
+          "input_tokens": 204,
+          "output_tokens": 33
+        }
+      ],
+      "fee_microusd": 0,
+      "error": "ValueError",
+      "reason": "invalid_selection",
+      "elapsed_seconds": 10.4849
+    },
+    {
+      "id": "partial_singleton",
+      "variant": "deterministic",
+      "attempts": [],
+      "outcome": {
+        "status": "PARTIAL",
+        "ids": [
+          "feed_recovery/first"
+        ]
+      },
+      "success": true,
+      "wall_ns": 135997
+    },
+    {
+      "id": "partial_singleton",
+      "family": "radar_recovery",
+      "variant": "A",
+      "expected": {
+        "status": "PARTIAL",
+        "ids": [
+          "feed_recovery/first"
+        ]
+      },
+      "status": "UNKNOWN",
+      "success": false,
+      "findings": [],
+      "attempts": [
+        {
+          "prompt_sha256": "846ad215a9c329adc08152666dd4b2726b8ce497b2765e5818ec54312dc7deeb",
+          "input_tokens": 119,
+          "output_tokens": 53
+        }
+      ],
+      "fee_microusd": 0,
+      "error": "ValueError",
+      "reason": "invalid_selection",
+      "elapsed_seconds": 1.21
+    },
+    {
+      "id": "partial_singleton",
+      "family": "radar_recovery",
+      "variant": "B1",
+      "expected": {
+        "status": "PARTIAL",
+        "ids": [
+          "feed_recovery/first"
+        ]
+      },
+      "status": "PARTIAL",
+      "success": true,
+      "findings": [
+        "feed_recovery/first"
+      ],
+      "attempts": [
+        {
+          "prompt_sha256": "5f90c74914713d396c2721b392f453816b2bc8dd67bde266b4e680824a7ab583",
+          "input_tokens": 143,
+          "output_tokens": 12
+        }
+      ],
+      "fee_microusd": 0,
+      "issues": [
+        "required source unavailable: aux_recovery"
+      ],
+      "elapsed_seconds": 0.3264
+    },
+    {
+      "id": "partial_singleton",
+      "family": "radar_recovery",
+      "variant": "B2",
+      "expected": {
+        "status": "PARTIAL",
+        "ids": [
+          "feed_recovery/first"
+        ]
+      },
+      "status": "UNKNOWN",
+      "success": false,
+      "findings": [],
+      "attempts": [
+        {
+          "prompt_sha256": "b6f515dc1acea01f78c4614df23e67263183b3918606c4d4a1c16351309a581e",
+          "input_tokens": 44,
+          "output_tokens": 48
+        },
+        {
+          "prompt_sha256": "5f90c74914713d396c2721b392f453816b2bc8dd67bde266b4e680824a7ab583",
+          "input_tokens": 143,
+          "output_tokens": 12
+        }
+      ],
+      "fee_microusd": 0,
+      "error": "ValueError",
+      "reason": "invalid_selection",
+      "elapsed_seconds": 1.3395
+    },
+    {
+      "id": "two_options",
+      "variant": "deterministic",
+      "attempts": [],
+      "outcome": {
+        "status": "VERIFIED",
+        "ids": [
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "success": true,
+      "wall_ns": 27787018
+    },
+    {
+      "id": "two_options",
+      "family": "mission_storage",
+      "variant": "A",
+      "expected": {
+        "status": "VERIFIED",
+        "ids": [
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "status": "VERIFIED",
+      "success": true,
+      "findings": [
+        "journal/rule_0",
+        "wal/rule_0"
+      ],
+      "attempts": [
+        {
+          "prompt_sha256": "8968d3e98abcdabba224cdf15c8dd1bd06104707cfa70d88913b91d53048b6d3",
+          "input_tokens": 231,
+          "output_tokens": 41
+        }
+      ],
+      "fee_microusd": 0,
+      "issues": [],
+      "elapsed_seconds": 0.9867
+    },
+    {
+      "id": "two_options",
+      "family": "mission_storage",
+      "variant": "B1",
+      "expected": {
+        "status": "VERIFIED",
+        "ids": [
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "status": "VERIFIED",
+      "success": true,
+      "findings": [
+        "journal/rule_0",
+        "wal/rule_0"
+      ],
+      "attempts": [
+        {
+          "prompt_sha256": "838c31685dc4db43add87845c072c9ff4b86700161f0454f2505ec2987db249c",
+          "input_tokens": 243,
+          "output_tokens": 36
+        }
+      ],
+      "fee_microusd": 0,
+      "issues": [],
+      "elapsed_seconds": 0.8853
+    },
+    {
+      "id": "two_options",
+      "family": "mission_storage",
+      "variant": "B2",
+      "expected": {
+        "status": "VERIFIED",
+        "ids": [
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "status": "VERIFIED",
+      "success": true,
+      "findings": [
+        "journal/rule_0",
+        "wal/rule_0"
+      ],
+      "attempts": [
+        {
+          "prompt_sha256": "0c40cc7fae470fba2baa23d8d5f7e1ebe33fa29025e95c039d79485cb5948fa9",
+          "input_tokens": 137,
+          "output_tokens": 33
+        },
+        {
+          "prompt_sha256": "f80ecd0b790bafb6c04bff4ebf27d590020a1fae55800e36b0b5a01001a9d47b",
+          "input_tokens": 138,
+          "output_tokens": 33
+        },
+        {
+          "prompt_sha256": "838c31685dc4db43add87845c072c9ff4b86700161f0454f2505ec2987db249c",
+          "input_tokens": 243,
+          "output_tokens": 36
+        }
+      ],
+      "fee_microusd": 0,
+      "issues": [],
+      "elapsed_seconds": 2.3958
+    },
+    {
+      "id": "conflicting_evidence",
+      "variant": "deterministic",
+      "attempts": [],
+      "outcome": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/conflict",
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "success": true,
+      "wall_ns": 132773
+    },
+    {
+      "id": "conflicting_evidence",
+      "family": "mission_storage",
+      "variant": "A",
+      "expected": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/conflict",
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "status": "DECISION_REQUIRED",
+      "success": true,
+      "findings": [
+        "journal/conflict",
+        "journal/rule_0",
+        "wal/rule_0"
+      ],
+      "attempts": [
+        {
+          "prompt_sha256": "0738974068fb827bdcce22bb45d08e4de359b5af578f39bc14f912eb0f92fe02",
+          "input_tokens": 328,
+          "output_tokens": 45
+        }
+      ],
+      "fee_microusd": 0,
+      "issues": [],
+      "elapsed_seconds": 1.1416
+    },
+    {
+      "id": "conflicting_evidence",
+      "family": "mission_storage",
+      "variant": "B1",
+      "expected": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/conflict",
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "status": "DECISION_REQUIRED",
+      "success": true,
+      "findings": [
+        "journal/conflict",
+        "journal/rule_0",
+        "wal/rule_0"
+      ],
+      "attempts": [
+        {
+          "prompt_sha256": "07e7287c7d46d15d0979e0cd0d21f139e02f2e1837488fbb807dcbe74508982d",
+          "input_tokens": 340,
+          "output_tokens": 39
+        }
+      ],
+      "fee_microusd": 0,
+      "issues": [],
+      "elapsed_seconds": 1.0115
+    },
+    {
+      "id": "conflicting_evidence",
+      "family": "mission_storage",
+      "variant": "B2",
+      "expected": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/conflict",
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "status": "DECISION_REQUIRED",
+      "success": true,
+      "findings": [
+        "journal/conflict",
+        "journal/rule_0",
+        "wal/rule_0"
+      ],
+      "attempts": [
+        {
+          "prompt_sha256": "59cf4f9e2de54704d8e05a55d00afd8e61f487035fa9c28c7714f460e8116f85",
+          "input_tokens": 234,
+          "output_tokens": 36
+        },
+        {
+          "prompt_sha256": "0aa824eff65f26fe9459694b472096ed852350cc3fbb136cc5a92d25fc060abf",
+          "input_tokens": 138,
+          "output_tokens": 33
+        },
+        {
+          "prompt_sha256": "07e7287c7d46d15d0979e0cd0d21f139e02f2e1837488fbb807dcbe74508982d",
+          "input_tokens": 340,
+          "output_tokens": 39
+        }
+      ],
+      "fee_microusd": 0,
+      "issues": [],
+      "elapsed_seconds": 2.6577
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "snapshot": "../experiments/personal-pilot-001/report.json",
+  "observed_at": "2026-11-30T10:43:24Z",
+  "provenance": "Existing public arXiv pilot snapshot, titles only; AI-authored proxy grades set before running rankers",
+  "rubric": "3 directly addresses the question, 2 supplies a transferable method, 1 adjacent, 0 no title-level evidence. Unlisted titles are implicit zeros in this bounded pool.",
+  "queries": [
+    {"id":"shift","project":"MedShift","text":"Reliable abstention and calibration under distribution shift in clinical prediction","grades":{"2611.37953":3,"2611.37947":3,"2611.37877":2,"2611.37906":1,"2611.37871":1}},
+    {"id":"cardiac","project":"MedShift","text":"Quantitative cardiac imaging echocardiography and cine MRI diagnostic measurements","grades":{"2611.37877":3,"2611.37871":3,"2611.37901":1,"2611.37906":1}},
+    {"id":"verification","project":"ProofLedger","text":"Deterministic tool verification and tool correction for trustworthy numerical reasoning","grades":{"2611.37877":3,"2611.37957":2,"2611.37936":1,"2611.37861":1}},
+    {"id":"delegation","project":"ALTER","text":"Tool-use evaluation task delegation harnesses and long-horizon autonomous agents","grades":{"2611.37957":3,"2611.37943":2,"2611.37936":2,"2611.37941":1,"2611.37955":1}},
+    {"id":"budget","project":"AI research education","text":"Resource-constrained reinforcement learning of language models and efficient transformer attention","grades":{"2611.37942":3,"2611.37952":3,"2611.37882":1,"2611.37870":1}}
+  ]
+}
