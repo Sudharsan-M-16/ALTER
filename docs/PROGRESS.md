@@ -1,5 +1,11 @@
 # Project handoff · 30 November 2026
 
+## v0.1.0-rc.1 · engineering handoff
+
+See docs/RELEASE-RC1.md first. PR #2 merged at 381413b and was deployed from a clean fast-forward after backing up the runtime database. The original pilot preserved its checkpoint. The separately approved RSS fallback is active, but two permitted reads timed out. The intermediate request was blocked by cooldown. All reported UNKNOWN. Next operator action is to inspect the next authorized scheduled source run. No alternate endpoints are approved outside the current grants.
+
+The release records paired ranking comparisons, the six-case sufficient-intelligence experiment, and all previous results. Stop feature development at this release. The next research work requires genuine labels, timing and relevance ratings. Use docs/OPERATOR-HANDOFF.md for exact commands. Independent evaluation has not yet unlocked the held-out split.
+
 ## Integration and monitoring follow-up
 
 PR #1 merged as 996d4f1 and was deployed locally after a SQLite backup. Scheduler health was running. The existing contract remained ACTIVE at version 1 with its prior next due, grant and 40 checkpoint entries. The before/after checkpoint checksum matched. A normal manual run on that same approved source, run 8fadb91adc574af48e89cdd4cc0fc526, still returned HTTP 403 and UNKNOWN with zero retries and model calls. No checkpoint advancement followed. The saved pilot results remain public-source observations.

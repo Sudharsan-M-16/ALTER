@@ -1,5 +1,7 @@
 # Local demonstration and defense
 
+For RC1, show the genuine prior abstract digest and the RSS fallback's UNKNOWN result separately. Explain why an outage never proves a quiet window. Then use the saved public-title benchmark and the conflicting-evidence route probe to show the difference between valid structure, correct choice and verified citations. The reproducible commands and outstanding human work are in docs/RELEASE-RC1.md.
+
 **First minute.** Open the Overview. Create a Research Radar fixture for reliability research. Show the editable draft. Point to its approved sources, call limit and zero budget. Approve the version, close the tab, and return to its persisted result. Open a finding and read its retrieved excerpt. Explain the difference between source coverage and material change.
 
 **Second minute.** Run the Technical Decision Mission fixture. Show one cell in its matrix and trace the evidence ID. Run Repository Steward and inspect the public repository bound to the contract. Show the first real repository trial's PARTIAL result and its unsupported-citation reason. Compare the later baseline inventory with exact source text and rankings. No benchmark was executed on the compared databases.

@@ -1,5 +1,7 @@
 # Implemented architecture
 
+The title-only fallback is a separate RSS source and responsibility. Its contract enforces an isolated feed grant and a five-finding display cap. ArXiv slots now share a persisted 15-second dispatch interval inside each database as well as source-specific cooldowns. A valid empty RSS read can establish a baseline. An unavailable read yields UNKNOWN and does not move the checkpoint. Refer to docs/RELEASE-RC1.md for the scope of the live checks and ranking experiments.
+
 Source reads carry sanitized failure categories. A valid Retry-After on a retriable response can extend the persisted source cooldown. A retry still requires time before both the deadline and grant expiry. HTTP 403 yields actionable unavailable coverage. The current worker's source slots are per source or repository; arXiv deployments with multiple simultaneous subscriptions must also enforce the provider's aggregate single-connection rule.
 
 Reading cards annotate title and abstract topic signals separately and use curated, concept-specific learning cues. The reading-card enrichment never controls ranking or approval. The public ranking and route probes run offline from versioned snapshots and access only loopback models for inference.

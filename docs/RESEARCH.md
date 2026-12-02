@@ -1,5 +1,7 @@
 # Research record
 
+The final RC1 experiments and their limits are in docs/RELEASE-RC1.md. Constrained Mistral improved structured validity in a paired rerun. No ranking variant was activated. The sufficient-intelligence probe reports verified citation quality separately from choice accuracy.
+
 ## Second local experiment batch
 
 The ranking comparison now includes five routes on 40 public titles from the captured pilot window. The five AI-authored proxy queries were specified before running the ranking methods. BM25 scored .910 mean nDCG@5, relative to .861 for reciprocal rank fusion and .844 for local all-MiniLM embeddings. Mistral produced one valid ranking across five requests. The raw failures and prototype baseline remain available. See research/ranking/README.md for recall, project coverage and cost-of-computation limits.

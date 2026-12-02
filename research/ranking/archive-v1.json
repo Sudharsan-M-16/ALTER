@@ -1,0 +1,10 @@
+{
+  "snapshot":"archive-titles.json",
+  "provenance":"Curated public arXiv archive titles, papers from 2017–2023; AI-authored proxy grades written before ranking. This is a curated contrast pool, not a time-window feed capture.",
+  "queries":[
+    {"id":"reliability","project":"MedShift","text":"Calibrate predictive confidence and quantify uncertainty without a distribution assumption","grades":{"1706.04599":3,"2107.07511":3}},
+    {"id":"rag","project":"ProofLedger","text":"Evaluate retrieval augmented generation and decide when an answer needs evidence retrieval","grades":{"2309.15217":3,"2305.06983":3,"2005.11401":2,"1908.10084":1}},
+    {"id":"tools","project":"ALTER","text":"Teach a language model to decide when to reason and when to use an external tool","grades":{"2302.04761":3,"2210.03629":3,"2305.06983":2,"2203.11171":1}},
+    {"id":"inference","project":"AI research education","text":"Efficient inference for transformer language models under hardware limits","grades":{"2207.00032":3,"2310.06825":2,"2211.05100":1,"2203.11171":1}}
+  ]
+}

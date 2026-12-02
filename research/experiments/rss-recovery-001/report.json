@@ -1,0 +1,34 @@
+{
+  "baseline_sources": [],
+  "case": "arxiv_rss_title_fallback",
+  "contract_sha256": "9d0f401286d15a18a11b1b34fbcf3ee0b03848ec79500361e66f3eece73519ef",
+  "cost_microusd": 0,
+  "coverage": [
+    {
+      "observed_at": "2026-12-02T11:41:37Z",
+      "reason": "timeout",
+      "source": "arxiv_ai_titles",
+      "status": "unavailable"
+    }
+  ],
+  "evidence": [],
+  "findings": [],
+  "issues": [
+    "required source unavailable: arxiv_ai_titles"
+  ],
+  "limitations": [
+    "Title-only discovery from the separately approved arXiv category RSS window.",
+    "No abstracts or full papers were analyzed. Any change status applies to this RSS feed only; the Atom search is separate."
+  ],
+  "mode": "live_feed",
+  "provider": "deterministic-extractive-v1",
+  "report_detail": "standard",
+  "route_reasons": {
+    "read": "Independent approved sources can be observed concurrently.",
+    "synthesize": "Deterministic selection satisfies this evidence check.",
+    "verify": "Exact excerpt, citation and coverage checks run in code."
+  },
+  "snapshot_sha256": "fe7e5f2797f368357ec2d40859b4ce75ca0d75d52847466cc5565596f4f34b83",
+  "status": "UNKNOWN",
+  "workflow": "research_radar"
+}
