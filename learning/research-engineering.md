@@ -1,5 +1,7 @@
 # Research engineering through the personal pilot
 
+**Ranking exercise.** Reproduce research/ranking/compare.py and compute DCG by hand for one five-item permutation. Explain why BM25 can miss a paraphrase, how cosine similarity changes that comparison, and how the proxy judgments and top-five exposure bias affect the result. Compare model latency with the information gained by reranking a singleton. Use research/ranking/README.md for the primary papers and experiment limits.
+
 **Constrained generation.** Follow draft.assisted_draft from a local natural-language objective through schema-constrained generation and Pydantic validation. A transformer predicts tokens conditional on earlier tokens. A schema restricts legal output strings; the user still owns source authority and activation. Explain why a syntactically valid list can contain an invalid index. Decode the same prompt with a changed ordering and predict what could change.
 
 **Selection and supervision.** In brief.prioritize the score is a weighted count of matched research concepts in titles and abstracts. This is a transparent relevance heuristic. Label ten future items yourself before looking at their ranks. Compute precision at five, label disagreement and coverage of each project. Distinguish source-window recall from ranking precision. Record a useful item that the bounded window might miss.

@@ -1,5 +1,22 @@
 # v0.1 local release-candidate verification · 30 November 2026
 
+## 2 December engineering audit
+
+Verified in the Fedora project environment against branch changes: 82 tests passed (including the inbox ordering and metrics regressions), Ruff lint and formatting passed, and pip check reported no broken requirements. The existing Starlette test-client deprecation warning remains. The PRD and frozen dataset retain their recorded digests.
+
+| Capability area | Evidence and remaining scope |
+|---|---|
+| Responsibility compiler and authority | Existing structured local draft and contract validation. Activation remains a human decision on an immutable scope. |
+| Persistent runtime and recovery | Leases, catch-up, duplicate slot checks and crash tests. Observed catch-up after the local server restart. |
+| Adaptive execution | Bypasses unnecessary singleton inference and records route reasons. Broader utility claims require matched real tasks. |
+| Evidence and source coverage | Radar retained its checkpoint on HTTP 403. Public source availability and abstract-only verification constrain coverage. Decision Mission's currently vetted references limit its domain. |
+| Attention and operations | Open review requests precede open deliverables. Run metrics report retries, observed usage and verification state. |
+| Feedback and competence | Approved display preferences are reversible. Personalized routing requires genuine feedback and evaluation. |
+| Zero spend and quotas | Local runs used the existing Ollama installation. Gemini remains gated on an authorized unbilled account. |
+| Evaluation and reproducibility | AI-assisted audit of 24 permissible cases plus separate ranking smoke. Independent human review, held-out scoring and paired human timing remain open. |
+
+The instrumentation derives metrics from persisted rows without a database migration. Attempt span uses second-resolution first start and last end; it includes retry waits within that span and excludes pre-start queue time. Model reservations can include undelivered calls, so usage coverage is reported separately. Inbox counts describe current rows associated with a run. A grouped duplicate updates its representative run, so these counts do not constitute a historical event tally. The synthetic audit records Python process CPU only; it excludes Ollama CPU and memory. Human measurements remain independent.
+
 **Latest release evidence.** 80 automated tests passed. The local Ollama compiler produced an inert structured draft using 60 input and 18 output tokens. The second live mission verified that JSON Lines fits an independent-line append workload under its explicit criterion. Public GitHub polls recorded a baseline, two verified changes and a subsequent quiet poll. The active personal research pilot produced five reading notes. Evidence paths and the outstanding human gates are in docs/PROGRESS.md. The original verification below records the preceding baseline build.
 
 The repository implements all three workflows and the eight capability areas. Local acceptance evidence and remaining research gates are recorded separately. No Git commit, remote publication, billing change or cloud deployment has been made.

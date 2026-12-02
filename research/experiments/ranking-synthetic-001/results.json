@@ -1,0 +1,129 @@
+{
+  "grades": "Synthetic AI-authored examples and proxy grades; no user judgments",
+  "model": {
+    "name": "mistral:latest",
+    "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf"
+  },
+  "runs": [
+    {
+      "query": "medical",
+      "method": "track_keywords",
+      "ranking": [
+        "a",
+        "b",
+        "h",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "i"
+      ],
+      "ndcg_at_5": 0.9674679834891693,
+      "wall_ns": 81289,
+      "attempts": []
+    },
+    {
+      "query": "medical",
+      "method": "bm25",
+      "ranking": [
+        "a",
+        "b",
+        "h",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "i"
+      ],
+      "ndcg_at_5": 0.9674679834891693,
+      "wall_ns": 191137,
+      "attempts": []
+    },
+    {
+      "query": "medical",
+      "method": "local_rerank",
+      "ranking": [
+        "b",
+        "a",
+        "c",
+        "e",
+        "d",
+        "h",
+        "f",
+        "g",
+        "i"
+      ],
+      "ndcg_at_5": 1.0,
+      "wall_ns": 6475662854,
+      "attempts": [
+        {
+          "prompt_sha256": "793f7356731bdc6bdcf1a00aa5b24a70ef92bc64ff3834b2d113f8313f386983",
+          "input_tokens": 301,
+          "output_tokens": 48
+        }
+      ]
+    },
+    {
+      "query": "delegation",
+      "method": "track_keywords",
+      "ranking": [
+        "d",
+        "e",
+        "i",
+        "a",
+        "b",
+        "c",
+        "f",
+        "g",
+        "h"
+      ],
+      "ndcg_at_5": 0.5741883268371216,
+      "wall_ns": 61294,
+      "attempts": []
+    },
+    {
+      "query": "delegation",
+      "method": "bm25",
+      "ranking": [
+        "e",
+        "d",
+        "f",
+        "i",
+        "a",
+        "b",
+        "c",
+        "g",
+        "h"
+      ],
+      "ndcg_at_5": 0.9594535145926796,
+      "wall_ns": 119198,
+      "attempts": []
+    },
+    {
+      "query": "delegation",
+      "method": "local_rerank",
+      "ranking": [
+        "e",
+        "d",
+        "f",
+        "g",
+        "i",
+        "b",
+        "c",
+        "a",
+        "h"
+      ],
+      "ndcg_at_5": 0.9594535145926796,
+      "wall_ns": 6568619244,
+      "attempts": [
+        {
+          "prompt_sha256": "9ff0ac32ebf76705aac3dd77e2ff20057da7c9bdc81049c0ba85e8add795ee94",
+          "input_tokens": 304,
+          "output_tokens": 48
+        }
+      ]
+    }
+  ]
+}
