@@ -14,7 +14,9 @@ def test_run_metrics_distinguishes_observed_usage_and_incomplete_latency():
         "state": "OPEN",
         "report": None,
     }
-    metrics = run_metrics(data, [("review_required", 3)])
+    metrics = run_metrics(
+        data, [("review_required", 3, "OPEN"), ("review_required", 1, "REVIEWED")]
+    )
     assert metrics["attempt_span_seconds"] is None
     assert metrics["retries"] == 1 and metrics["unsuccessful_attempts"] == 1
     assert (
@@ -24,3 +26,6 @@ def test_run_metrics_distinguishes_observed_usage_and_incomplete_latency():
     assert metrics["known_input_tokens"] == 20
     assert metrics["grouped_duplicate_notifications"] == 2
     assert metrics["verification_state"] is None
+    assert metrics["current_review_decisions"] == 1
+    data["attempts"].pop()
+    assert run_metrics(data, [])["attempt_span_seconds"] is None

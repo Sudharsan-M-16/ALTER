@@ -1,16 +1,23 @@
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
 from test_gateways import live_case
 
 from alter.domain import Scenario, SourceSnapshot
 from alter.radar import load_case
-from alter.sources import acquire_workflow
+from alter.sources import acquire_workflow, retry_delay
 from alter.store import Store
 from alter.worker import Worker
 
 
-def test_transient_read_waits_for_source_window_survives_restart(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    "status,delay,wait", [("http_503", None, 60), ("http_429", 90, 90)]
+)
+def test_transient_read_waits_for_source_window_survives_restart(
+    tmp_path, monkeypatch, status, delay, wait
+):
     now = [1000]
     store = Store(tmp_path, clock=lambda: now[0])
     store.migrate()
@@ -29,13 +36,14 @@ def test_transient_read_waits_for_source_window_survives_restart(tmp_path, monke
             status="unavailable" if len(calls) == 1 else "ok",
             items=[],
             observed_at="2026-11-29T00:00:00Z",
-            failure_reason="http_503" if len(calls) == 1 else None,
+            failure_reason=status if len(calls) == 1 else None,
+            retry_after_seconds=delay if len(calls) == 1 else None,
         )
 
     monkeypatch.setattr("alter.worker.acquire", flaky)
     Worker(store).drain()
     assert store.inspect(run)["state"] == "OPEN"
-    now[0] += 59
+    now[0] += wait - 1
     reopened = Store(tmp_path, clock=lambda: now[0])
     reopened.migrate()
     Worker(reopened).drain()
@@ -43,10 +51,17 @@ def test_transient_read_waits_for_source_window_survives_restart(tmp_path, monke
     now[0] += 1
     Worker(reopened).drain()
     state = reopened.inspect(run)
-    assert calls == [1000, 1060] and state["state"] == "BASELINE"
+    assert calls == [1000, 1000 + wait] and state["state"] == "BASELINE"
     assert [
         (a["attempt"], a["state"]) for a in state["attempts"] if a["node"] == "read_0"
     ] == [(1, "TRANSIENT"), (2, "DONE")]
+
+
+def test_retry_after_accepts_seconds_and_http_date():
+    now = datetime(2026, 12, 2, 11, 0, 0, tzinfo=UTC)
+    assert retry_delay("90", now) == 90
+    assert retry_delay("Wed, 02 Dec 2026 11:02:00 GMT", now) == 120
+    assert retry_delay("bad header", now) is None
 
 
 def test_revocation_between_repository_requests():

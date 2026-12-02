@@ -2,6 +2,8 @@
 
 ## 2 December engineering audit
 
+Integration retest: 84 passed. HTTP 429 now honors valid Retry-After within the existing grant and deadline; the persisted source window keeps a longer cooldown across runs. HTTP 403 records an actionable access denial without an immediate retry. Runtime metrics omit attempt span while a run remains open and count only open review requests.
+
 Verified in the Fedora project environment against branch changes: 82 tests passed (including the inbox ordering and metrics regressions), Ruff lint and formatting passed, and pip check reported no broken requirements. The existing Starlette test-client deprecation warning remains. The PRD and frozen dataset retain their recorded digests.
 
 | Capability area | Evidence and remaining scope |

@@ -6,6 +6,7 @@ import re
 import socket
 import time
 from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from xml.etree.ElementTree import ParseError
@@ -54,7 +55,24 @@ ARTICLE = re.compile(r"https://arxiv\.org/abs/(\d{4}\.\d{4,5})(?:v\d+)?\Z")
 
 
 class SourceFailure(ValueError):
-    pass
+    def __init__(self, reason, retry_after_seconds=None):
+        super().__init__(reason)
+        self.retry_after_seconds = retry_after_seconds
+
+
+def retry_delay(value, now):
+    if not value or len(value) > 128:
+        return None
+    try:
+        seconds = (
+            int(value)
+            if value.isascii() and value.isdecimal()
+            else (parsedate_to_datetime(value).astimezone(UTC) - now).total_seconds()
+        )
+    except (ValueError, OverflowError, TypeError):
+        return None
+    # Round dates up. The bounded integer also keeps persisted timestamps safe.
+    return min(2147483647, max(0, -int(-seconds // 1)))
 
 
 def addresses(host):
@@ -111,7 +129,8 @@ def _read_public(approved_url, timeout, *, resolve=addresses, transport=None):
         ) as response,
     ):
         if response.status_code != 200:
-            raise SourceFailure(f"http_{response.status_code}")
+            delay = retry_delay(response.headers.get("Retry-After"), datetime.now(UTC))
+            raise SourceFailure(f"http_{response.status_code}", delay)
         if response.headers.get("content-encoding", "identity").lower() != "identity":
             raise SourceFailure("unexpected_encoding")
         data = bytearray()
@@ -208,14 +227,21 @@ def acquire(source, approved, timeout, *, fetch=read_public_feed) -> SourceSnaps
         DefusedXmlException,
         ValidationError,
     ) as exc:
-        reason = str(exc) if isinstance(exc, SourceFailure) else "retrieval_failed"
+        reason = failure_reason(exc)
         return SourceSnapshot(
             source=source,
             observed_at=observed,
             status="unavailable",
             items=[],
             failure_reason=reason,
+            retry_after_seconds=getattr(exc, "retry_after_seconds", None),
         )
+
+
+def failure_reason(exc):
+    if isinstance(exc, SourceFailure):
+        return str(exc)
+    return "timeout" if isinstance(exc, httpx.TimeoutException) else "retrieval_failed"
 
 
 class PageText(HTMLParser):
@@ -275,13 +301,14 @@ def acquire_workflow(contract, source, timeout, *, read=_read_public, authorize=
         OSError,
         httpx.HTTPError,
     ) as exc:
-        reason = str(exc) if isinstance(exc, SourceFailure) else "retrieval_failed"
+        reason = failure_reason(exc)
         return SourceSnapshot(
             source=source,
             observed_at=observed,
             status="unavailable",
             items=[],
             failure_reason=reason,
+            retry_after_seconds=getattr(exc, "retry_after_seconds", None),
         )
 
 

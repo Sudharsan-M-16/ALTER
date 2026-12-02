@@ -271,6 +271,7 @@ class Worker:
                 "github_read",
             } and result.get("failure_reason") in {
                 "timeout",
+                "http_429",
                 "http_502",
                 "http_503",
                 "http_504",
@@ -288,7 +289,15 @@ class Worker:
                     WHERE t.run_id=? AND t.node=?""",
                     (work.run, work.task.id),
                 ).one()
-                retry_at = max(now + 2**tries, next_slot or now)
+                upstream_delay = result.get("retry_after_seconds")
+                retry_at = max(
+                    now + 2**tries, next_slot or now, now + (upstream_delay or 0)
+                )
+                if upstream_delay is not None:
+                    sql(
+                        "UPDATE source_slots SET next_allowed=max(next_allowed,?) WHERE source=?",
+                        (retry_at, slot),
+                    )
                 if (
                     tries <= work.case.contract.limits.max_retries_per_task
                     and retry_at

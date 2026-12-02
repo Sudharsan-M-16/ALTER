@@ -357,7 +357,8 @@ class Store:
             data["metrics"] = run_metrics(
                 data,
                 db.exec_driver_sql(
-                    "SELECT kind, occurrences FROM decisions WHERE run_id=?", (run,)
+                    "SELECT kind, occurrences, state FROM decisions WHERE run_id=?",
+                    (run,),
                 ).all(),
             )
             return data
@@ -366,7 +367,11 @@ class Store:
 def run_metrics(data, decisions):
     """Summarize existing observations. Retry and decision counts describe persisted rows."""
     attempts, calls = data["attempts"], data["model_attempts"]
-    complete = bool(attempts) and all(a["ended"] is not None for a in attempts)
+    complete = (
+        data["state"] != "OPEN"
+        and bool(attempts)
+        and all(a["ended"] is not None for a in attempts)
+    )
     return {
         "attempt_span_seconds": (
             max(a["ended"] for a in attempts) - min(a["started"] for a in attempts)
@@ -388,7 +393,8 @@ def run_metrics(data, decisions):
         "verification_state": data["report"]["status"] if data["report"] else None,
         "completion_state": data["state"],
         "current_review_decisions": sum(
-            kind == "review_required" for kind, _ in decisions
+            kind == "review_required" and state == "OPEN"
+            for kind, _, state in decisions
         ),
-        "grouped_duplicate_notifications": sum(count - 1 for _, count in decisions),
+        "grouped_duplicate_notifications": sum(count - 1 for _, count, _ in decisions),
     }

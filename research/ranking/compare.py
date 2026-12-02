@@ -10,7 +10,10 @@ from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
+import httpx
+
 from alter.brief import matches
+from alter.provider import ProviderStop
 
 HERE = Path(__file__).resolve().parent
 
@@ -23,7 +26,7 @@ def bm25(papers, query):
     counts = {key: Counter(tokens(text)) for key, text in papers.items()}
     avg_length = sum(count.total() for count in counts.values()) / len(counts)
     scores = dict.fromkeys(papers, 0.0)
-    for term in set(tokens(query)):
+    for term in sorted(set(tokens(query))):
         df = sum(term in count for count in counts.values())
         idf = math.log1p((len(counts) - df + 0.5) / (df + 0.5))
         for key, count in counts.items():
@@ -114,7 +117,7 @@ def main():
                         attempts,
                     )
                 )
-            except (ValueError, RuntimeError) as exc:
+            except (ValueError, ProviderStop, httpx.HTTPError) as exc:
                 rows.append(
                     {
                         "query": query["id"],
