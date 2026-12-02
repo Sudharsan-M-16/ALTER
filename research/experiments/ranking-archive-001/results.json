@@ -1,0 +1,688 @@
+{
+  "snapshot_sha256": "b386b9d3e0f783ea88f5fe5aaafef18be1526d08a494c21c997948aa02a6334f",
+  "spec_sha256": "06880a66816fd7cf724d5b27b7dfdebdd2cc072add929fcfefcaddf9e82ee495",
+  "labels": "Curated public arXiv archive titles, papers from 2017\u20132023; AI-authored proxy grades written before ranking. This is a curated contrast pool, not a time-window feed capture.",
+  "models": {
+    "all-minilm:22m": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef",
+    "mistral:latest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf"
+  },
+  "candidate_count": 12,
+  "one_time_embedding_index": {
+    "wall_ns": 2793413282,
+    "server_ns": 2789411745,
+    "input_tokens": 154,
+    "output_tokens": 0
+  },
+  "runs": [
+    {
+      "query": "reliability",
+      "project": "MedShift",
+      "method": "production_keyword_score",
+      "precision_at_5": 0.4,
+      "recall_at_5_within_pool": 1.0,
+      "ndcg_at_5": 0.9197207891481876,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "1706.04599",
+        "2005.11401",
+        "2107.07511",
+        "2207.00032",
+        "2203.11171",
+        "2210.03629",
+        "2309.15217"
+      ],
+      "wall_ns": 147929,
+      "calls": []
+    },
+    {
+      "query": "reliability",
+      "project": "MedShift",
+      "method": "bm25",
+      "precision_at_5": 0.4,
+      "recall_at_5_within_pool": 1.0,
+      "ndcg_at_5": 0.8772153153380492,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2107.07511",
+        "2210.03629",
+        "2211.05100",
+        "1706.04599",
+        "1908.10084",
+        "2005.11401",
+        "2203.11171",
+        "2207.00032",
+        "2302.04761",
+        "2305.06983",
+        "2309.15217",
+        "2310.06825"
+      ],
+      "wall_ns": 322525,
+      "calls": []
+    },
+    {
+      "query": "reliability",
+      "project": "MedShift",
+      "method": "embedding",
+      "precision_at_5": 0.4,
+      "recall_at_5_within_pool": 1.0,
+      "ndcg_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2107.07511",
+        "1706.04599",
+        "2203.11171",
+        "2207.00032",
+        "2302.04761",
+        "2310.06825",
+        "1908.10084",
+        "2210.03629",
+        "2211.05100",
+        "2005.11401",
+        "2305.06983",
+        "2309.15217"
+      ],
+      "wall_ns": 36959073,
+      "calls": [
+        {
+          "wall_ns": 36402446,
+          "server_ns": 34726473,
+          "input_tokens": 16,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "query": "reliability",
+      "project": "MedShift",
+      "method": "rrf",
+      "precision_at_5": 0.4,
+      "recall_at_5_within_pool": 1.0,
+      "ndcg_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2107.07511",
+        "1706.04599",
+        "2210.03629",
+        "2203.11171",
+        "2211.05100",
+        "2207.00032",
+        "1908.10084",
+        "2302.04761",
+        "2005.11401",
+        "2310.06825",
+        "2305.06983",
+        "2309.15217"
+      ],
+      "wall_ns": 37298128,
+      "calls": [
+        {
+          "wall_ns": 36402446,
+          "server_ns": 34726473,
+          "input_tokens": 16,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "query": "reliability",
+      "project": "MedShift",
+      "method": "mistral_rerank",
+      "precision_at_5": 0.4,
+      "recall_at_5_within_pool": 1.0,
+      "ndcg_at_5": 0.9197207891481876,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2107.07511",
+        "2207.00032",
+        "1706.04599",
+        "2309.15217",
+        "2211.05100",
+        "2005.11401",
+        "1908.10084",
+        "2305.06983",
+        "2210.03629",
+        "2302.04761",
+        "2310.06825",
+        "2203.11171"
+      ],
+      "wall_ns": 11615823479,
+      "calls": [
+        {
+          "prompt_sha256": "7f0384c1d45519a8b89c81bfc0ea5b1e8d48a7473bab8f633ccc86a1591df041",
+          "input_tokens": 327,
+          "output_tokens": 85
+        }
+      ]
+    },
+    {
+      "query": "reliability",
+      "project": "MedShift",
+      "method": "mistral_constrained",
+      "precision_at_5": 0.4,
+      "recall_at_5_within_pool": 1.0,
+      "ndcg_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2107.07511",
+        "1706.04599",
+        "2005.11401",
+        "2305.06983",
+        "2203.11171",
+        "2309.15217",
+        "2210.03629",
+        "2211.05100",
+        "1908.10084",
+        "2207.00032",
+        "2302.04761",
+        "2310.06825"
+      ],
+      "wall_ns": 24616655230,
+      "calls": [
+        {
+          "input_tokens": 312,
+          "output_tokens": 97,
+          "server_ns": 24614717186
+        }
+      ]
+    },
+    {
+      "query": "rag",
+      "project": "ProofLedger",
+      "method": "production_keyword_score",
+      "precision_at_5": 0.2,
+      "recall_at_5_within_pool": 0.3333333333333333,
+      "ndcg_at_5": 0.14181187152096253,
+      "reciprocal_rank": 0.5,
+      "project_hit": true,
+      "ranking": [
+        "1706.04599",
+        "2005.11401",
+        "2107.07511",
+        "2207.00032",
+        "2203.11171",
+        "2210.03629",
+        "2309.15217"
+      ],
+      "wall_ns": 117839,
+      "calls": []
+    },
+    {
+      "query": "rag",
+      "project": "ProofLedger",
+      "method": "bm25",
+      "precision_at_5": 0.6,
+      "recall_at_5_within_pool": 1.0,
+      "ndcg_at_5": 0.9677327793493801,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2305.06983",
+        "2309.15217",
+        "2005.11401",
+        "2210.03629",
+        "2107.07511",
+        "1706.04599",
+        "1908.10084",
+        "2203.11171",
+        "2207.00032",
+        "2211.05100",
+        "2302.04761",
+        "2310.06825"
+      ],
+      "wall_ns": 162194,
+      "calls": []
+    },
+    {
+      "query": "rag",
+      "project": "ProofLedger",
+      "method": "embedding",
+      "precision_at_5": 0.6,
+      "recall_at_5_within_pool": 1.0,
+      "ndcg_at_5": 0.9677327793493801,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2309.15217",
+        "2305.06983",
+        "2005.11401",
+        "2203.11171",
+        "2302.04761",
+        "2210.03629",
+        "1908.10084",
+        "2211.05100",
+        "2310.06825",
+        "2107.07511",
+        "2207.00032",
+        "1706.04599"
+      ],
+      "wall_ns": 19162912,
+      "calls": [
+        {
+          "wall_ns": 18790722,
+          "server_ns": 17613743,
+          "input_tokens": 14,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "query": "rag",
+      "project": "ProofLedger",
+      "method": "rrf",
+      "precision_at_5": 0.6,
+      "recall_at_5_within_pool": 1.0,
+      "ndcg_at_5": 0.9677327793493801,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2305.06983",
+        "2309.15217",
+        "2005.11401",
+        "2210.03629",
+        "2203.11171",
+        "1908.10084",
+        "2107.07511",
+        "2302.04761",
+        "1706.04599",
+        "2211.05100",
+        "2207.00032",
+        "2310.06825"
+      ],
+      "wall_ns": 19334934,
+      "calls": [
+        {
+          "wall_ns": 18790722,
+          "server_ns": 17613743,
+          "input_tokens": 14,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "query": "rag",
+      "project": "ProofLedger",
+      "method": "mistral_rerank",
+      "precision_at_5": 0.6,
+      "recall_at_5_within_pool": 1.0,
+      "ndcg_at_5": 0.9677327793493801,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2305.06983",
+        "2309.15217",
+        "2005.11401",
+        "2210.03629",
+        "2107.07511",
+        "1706.04599",
+        "1908.10084",
+        "2203.11171",
+        "2207.00032",
+        "2211.05100",
+        "2302.04761",
+        "2310.06825"
+      ],
+      "wall_ns": 10141852340,
+      "calls": [
+        {
+          "prompt_sha256": "ec1889106141843dc992bb935dd1645966401969327ede8de10668c9ddf91142",
+          "input_tokens": 329,
+          "output_tokens": 75
+        }
+      ]
+    },
+    {
+      "query": "rag",
+      "project": "ProofLedger",
+      "method": "mistral_constrained",
+      "precision_at_5": 0.6,
+      "recall_at_5_within_pool": 1.0,
+      "ndcg_at_5": 0.9677327793493801,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2305.06983",
+        "2309.15217",
+        "2005.11401",
+        "2210.03629",
+        "2107.07511",
+        "1706.04599",
+        "1908.10084",
+        "2203.11171",
+        "2207.00032",
+        "2211.05100",
+        "2302.04761",
+        "2310.06825"
+      ],
+      "wall_ns": 11764602945,
+      "calls": [
+        {
+          "input_tokens": 314,
+          "output_tokens": 98,
+          "server_ns": 11763141719
+        }
+      ]
+    },
+    {
+      "query": "tools",
+      "project": "ALTER",
+      "method": "production_keyword_score",
+      "precision_at_5": 0.0,
+      "recall_at_5_within_pool": 0.0,
+      "ndcg_at_5": 0.028983850307964677,
+      "reciprocal_rank": 0.16666666666666666,
+      "project_hit": false,
+      "ranking": [
+        "1706.04599",
+        "2005.11401",
+        "2107.07511",
+        "2207.00032",
+        "2203.11171",
+        "2210.03629",
+        "2309.15217"
+      ],
+      "wall_ns": 83711,
+      "calls": []
+    },
+    {
+      "query": "tools",
+      "project": "ALTER",
+      "method": "bm25",
+      "precision_at_5": 0.4,
+      "recall_at_5_within_pool": 0.6666666666666666,
+      "ndcg_at_5": 0.779309558070532,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2302.04761",
+        "2211.05100",
+        "2107.07511",
+        "2210.03629",
+        "2203.11171",
+        "1706.04599",
+        "1908.10084",
+        "2005.11401",
+        "2207.00032",
+        "2305.06983",
+        "2309.15217",
+        "2310.06825"
+      ],
+      "wall_ns": 156869,
+      "calls": []
+    },
+    {
+      "query": "tools",
+      "project": "ALTER",
+      "method": "embedding",
+      "precision_at_5": 0.4,
+      "recall_at_5_within_pool": 0.6666666666666666,
+      "ndcg_at_5": 0.833953368652663,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2302.04761",
+        "2203.11171",
+        "2210.03629",
+        "2211.05100",
+        "2005.11401",
+        "2309.15217",
+        "1908.10084",
+        "2305.06983",
+        "2207.00032",
+        "2107.07511",
+        "1706.04599",
+        "2310.06825"
+      ],
+      "wall_ns": 20133031,
+      "calls": [
+        {
+          "wall_ns": 19789734,
+          "server_ns": 18759448,
+          "input_tokens": 18,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "query": "tools",
+      "project": "ALTER",
+      "method": "rrf",
+      "precision_at_5": 0.4,
+      "recall_at_5_within_pool": 0.6666666666666666,
+      "ndcg_at_5": 0.7877867908488694,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2302.04761",
+        "2211.05100",
+        "2203.11171",
+        "2210.03629",
+        "2107.07511",
+        "2005.11401",
+        "1908.10084",
+        "1706.04599",
+        "2309.15217",
+        "2305.06983",
+        "2207.00032",
+        "2310.06825"
+      ],
+      "wall_ns": 20297735,
+      "calls": [
+        {
+          "wall_ns": 19789734,
+          "server_ns": 18759448,
+          "input_tokens": 18,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "query": "tools",
+      "method": "mistral_rerank",
+      "error": "invalid_selection",
+      "wall_ns": 16934808200,
+      "calls": [
+        {
+          "prompt_sha256": "5a52c58db9db9f3b4dc9c75967829b28025d25695a20a6894c201fbf834e60f6",
+          "input_tokens": 330,
+          "output_tokens": 133
+        }
+      ]
+    },
+    {
+      "query": "tools",
+      "project": "ALTER",
+      "method": "mistral_constrained",
+      "precision_at_5": 0.6,
+      "recall_at_5_within_pool": 1.0,
+      "ndcg_at_5": 0.9797621641006701,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2302.04761",
+        "2210.03629",
+        "2203.11171",
+        "2005.11401",
+        "2305.06983",
+        "2309.15217",
+        "2211.05100",
+        "2207.00032",
+        "2107.07511",
+        "1706.04599",
+        "1908.10084",
+        "2310.06825"
+      ],
+      "wall_ns": 14618134605,
+      "calls": [
+        {
+          "input_tokens": 315,
+          "output_tokens": 97,
+          "server_ns": 14616726955
+        }
+      ]
+    },
+    {
+      "query": "inference",
+      "project": "AI research education",
+      "method": "production_keyword_score",
+      "precision_at_5": 0.2,
+      "recall_at_5_within_pool": 0.5,
+      "ndcg_at_5": 0.3462717513856078,
+      "reciprocal_rank": 0.25,
+      "project_hit": true,
+      "ranking": [
+        "1706.04599",
+        "2005.11401",
+        "2107.07511",
+        "2207.00032",
+        "2203.11171",
+        "2210.03629",
+        "2309.15217"
+      ],
+      "wall_ns": 125440,
+      "calls": []
+    },
+    {
+      "query": "inference",
+      "project": "AI research education",
+      "method": "bm25",
+      "precision_at_5": 0.2,
+      "recall_at_5_within_pool": 0.5,
+      "ndcg_at_5": 0.7519599440257526,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2207.00032",
+        "2005.11401",
+        "2210.03629",
+        "2302.04761",
+        "2203.11171",
+        "2211.05100",
+        "1706.04599",
+        "1908.10084",
+        "2107.07511",
+        "2305.06983",
+        "2309.15217",
+        "2310.06825"
+      ],
+      "wall_ns": 134694,
+      "calls": []
+    },
+    {
+      "query": "inference",
+      "project": "AI research education",
+      "method": "embedding",
+      "precision_at_5": 0.2,
+      "recall_at_5_within_pool": 0.5,
+      "ndcg_at_5": 0.8161867419003662,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2207.00032",
+        "2211.05100",
+        "2302.04761",
+        "2210.03629",
+        "2203.11171",
+        "1706.04599",
+        "2107.07511",
+        "1908.10084",
+        "2005.11401",
+        "2309.15217",
+        "2305.06983",
+        "2310.06825"
+      ],
+      "wall_ns": 19103666,
+      "calls": [
+        {
+          "wall_ns": 18746542,
+          "server_ns": 17281632,
+          "input_tokens": 12,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "query": "inference",
+      "project": "AI research education",
+      "method": "rrf",
+      "precision_at_5": 0.2,
+      "recall_at_5_within_pool": 0.5,
+      "ndcg_at_5": 0.7958015541069631,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2207.00032",
+        "2210.03629",
+        "2302.04761",
+        "2211.05100",
+        "2203.11171",
+        "2005.11401",
+        "1706.04599",
+        "2107.07511",
+        "1908.10084",
+        "2305.06983",
+        "2309.15217",
+        "2310.06825"
+      ],
+      "wall_ns": 19245745,
+      "calls": [
+        {
+          "wall_ns": 18746542,
+          "server_ns": 17281632,
+          "input_tokens": 12,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "query": "inference",
+      "method": "mistral_rerank",
+      "error": "invalid_selection",
+      "wall_ns": 8669705193,
+      "calls": [
+        {
+          "prompt_sha256": "f69d8d0854be7ba08a85f4b5c1f234773ac5005f6523307fb9b3d67079651d47",
+          "input_tokens": 325,
+          "output_tokens": 67
+        }
+      ]
+    },
+    {
+      "query": "inference",
+      "project": "AI research education",
+      "method": "mistral_constrained",
+      "precision_at_5": 0.2,
+      "recall_at_5_within_pool": 0.5,
+      "ndcg_at_5": 0.7564210732898292,
+      "reciprocal_rank": 1.0,
+      "project_hit": true,
+      "ranking": [
+        "2207.00032",
+        "2309.15217",
+        "2210.03629",
+        "2203.11171",
+        "2305.06983",
+        "2005.11401",
+        "2302.04761",
+        "2211.05100",
+        "1706.04599",
+        "1908.10084",
+        "2107.07511",
+        "2310.06825"
+      ],
+      "wall_ns": 11811968458,
+      "calls": [
+        {
+          "input_tokens": 311,
+          "output_tokens": 97,
+          "server_ns": 11810633825
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # v0.1 local release-candidate verification · 30 November 2026
 
+## RC1 closeout
+
+[Release evidence](RELEASE-RC1.md) extends the matrix below. MVP-03 retained the observed pilot checkpoint and scheduler after deployment. MVP-06 comparisons now cover semantic and conflicting inputs. MVP-07 and MVP-08 distinguish authorized title-only RSS discovery from the abstract Atom route, with timeout, cooldown, cap and coverage checks. MVP-14 retains prior live workflow demonstrations, while current RSS recovery remains unavailable. MVP-15 retains the original held-out gate. The final branch passed 85 tests, Ruff and pip check.
+
 ## 2 December engineering audit
 
 Integration retest: 84 passed. HTTP 429 now honors valid Retry-After within the existing grant and deadline; the persisted source window keeps a longer cooldown across runs. HTTP 403 records an actionable access denial without an immediate retry. Runtime metrics omit attempt span while a run remains open and count only open review requests.

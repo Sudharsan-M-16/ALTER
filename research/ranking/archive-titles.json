@@ -1,0 +1,14 @@
+{"evidence":[
+  {"uri":"https://arxiv.org/abs/2005.11401","excerpt":"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"},
+  {"uri":"https://arxiv.org/abs/2305.06983","excerpt":"Active Retrieval Augmented Generation"},
+  {"uri":"https://arxiv.org/abs/2210.03629","excerpt":"ReAct: Synergizing Reasoning and Acting in Language Models"},
+  {"uri":"https://arxiv.org/abs/1908.10084","excerpt":"Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks"},
+  {"uri":"https://arxiv.org/abs/1706.04599","excerpt":"On Calibration of Modern Neural Networks"},
+  {"uri":"https://arxiv.org/abs/2107.07511","excerpt":"A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification"},
+  {"uri":"https://arxiv.org/abs/2207.00032","excerpt":"DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale"},
+  {"uri":"https://arxiv.org/abs/2310.06825","excerpt":"Mistral 7B"},
+  {"uri":"https://arxiv.org/abs/2211.05100","excerpt":"BLOOM: A 176B-Parameter Open-Access Multilingual Language Model"},
+  {"uri":"https://arxiv.org/abs/2302.04761","excerpt":"Toolformer: Language Models Can Teach Themselves to Use Tools"},
+  {"uri":"https://arxiv.org/abs/2203.11171","excerpt":"Self-Consistency Improves Chain of Thought Reasoning in Language Models"},
+  {"uri":"https://arxiv.org/abs/2309.15217","excerpt":"Ragas: Automated Evaluation of Retrieval Augmented Generation"}
+]}
