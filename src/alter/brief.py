@@ -77,14 +77,14 @@ def matches(item, *, title_only=False):
     }
 
 
-def prioritize(case, rows):
+def prioritize(case, rows, *, titles_allowed=False):
     selected = []
     for snap in case.snapshots:
         for item in snap.items:
             key = f"{snap.source}/{item.id}"
             if (
                 key not in rows
-                or not item.abstract
+                or (not item.abstract and not titles_allowed)
                 or case.previous.get(snap.source, {}).get(item.id) == fingerprint(item)
             ):
                 continue
