@@ -197,14 +197,32 @@ class Worker:
                 if not work.case.contract.repository
                 else "github/" + work.case.contract.repository.slug.lower()
             )
+            is_arxiv = source.startswith("arxiv_")
+            arxiv_ready = (
+                not is_arxiv
+                or (
+                    sql(
+                        "SELECT next_allowed FROM source_slots WHERE source='arxiv/shared'"
+                    ).scalar()
+                    or 0
+                )
+                <= now
+            )
             reserved = (
                 expiry > now
+                and arxiv_ready
                 and sql(
                     """INSERT INTO source_slots VALUES(?,?) ON CONFLICT(source)
                 DO UPDATE SET next_allowed=excluded.next_allowed WHERE source_slots.next_allowed<=?""",
                     (slot, now + (3600 if source == "arxiv_cs_dc" else 60), now),
                 ).rowcount
             )
+            if reserved and is_arxiv:
+                sql(
+                    """INSERT INTO source_slots VALUES('arxiv/shared',?)
+                    ON CONFLICT(source) DO UPDATE SET next_allowed=excluded.next_allowed""",
+                    (now + 15,),
+                )
         if not reserved:
             return SourceSnapshot(
                 source=source,

@@ -1,5 +1,23 @@
 # Exploratory research relevance ranking
 
+## Public snapshot experiment v1
+
+From Fedora run `python research/ranking/public_compare.py --out /tmp/alter-public-rank-new.json`. It uses the local `all-minilm:22m` embedding model and the configured local Mistral. The locked input is the earlier pilot's 40 public titles. Five queries cover four projects or learning tracks. Proxy grades were defined before ranking from title evidence; grade 2 or 3 is relevant, and unlisted candidates are implicit zeroes. The production keyword formula is applied to titles only. The running pilot also sees abstracts. Mistral reranks the lexical top 12 and leaves the rest in lexical order. RRF uses k=60.
+
+| Method | Valid / 5 | Precision@5 | Recall@5 in pool | nDCG@5 | MRR |
+|---|---:|---:|---:|---:|---:|
+| Title-only production keyword score | 5 | .280 | .567 | .495 | .679 |
+| BM25 | 5 | .480 | 1.000 | .910 | 1.000 |
+| Local embeddings | 5 | .440 | .933 | .844 | 1.000 |
+| Mistral rerank | 1 | .400 | .667 | .815 | 1.000 |
+| Lexical + embedding RRF | 5 | .480 | 1.000 | .861 | 1.000 |
+
+Mistral scores describe its sole valid run. Counting four failures as zero gives mean nDCG@5 of .163. Keyword ranking hit three of four projects; BM25, embeddings and RRF hit all four. Mistral hit one. BM25 took .29–.42 ms per query. Indexing embeddings took 19.9 s and 655 input tokens for one 40-title batch. With that index in memory, embedding queries took about 12–17 ms, and RRF took 12–18 ms. Embedding requests serve both experimental arms. Mistral took 1.3–6.0 s per query and made five calls. Token counts, server timings, rankings, model digests and failures are in research/experiments/ranking-public-001/results.json.
+
+These are five correlated queries from one window, with proxy grades shaped by visible title terms. Candidate recall is bounded by the captured window. The experiment establishes neither personal preference nor abstract-aware production quality. Keep the live scorer. Repeat on later, independently rated snapshots and add a shared abstract-aware candidate pool when access permits.
+
+## Original synthetic smoke test
+
 This two-query synthetic smoke test measures plumbing and model overhead. It uses proxy relevance grades. The production Radar ranker and the ALTERBench dataset are separate.
 
 - BM25 combines document frequency, saturating term frequency and document length normalization. It is the lexical comparison. [Robertson and Zaragoza](https://doi.org/10.1561/1500000019)

@@ -16,10 +16,11 @@ from defusedxml import ElementTree
 from defusedxml.common import DefusedXmlException
 from pydantic import ValidationError
 
-from .domain import Item, SourceSnapshot
+from .domain import ARXIV_TITLE_FEED, Item, SourceSnapshot
 from .radar import sha
 
 FEEDS = {
+    ARXIV_TITLE_FEED: "https://rss.arxiv.org/rss/cs.AI+cs.LG+cs.CL+cs.CV+cs.MA",
     "arxiv_ai_pilot": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL+OR+cat%3Acs.CV+OR+cat%3Acs.MA%29&sortBy=submittedDate&sortOrder=descending&max_results=40",
     "arxiv_cs_dc": "https://rss.arxiv.org/rss/cs.DC",
     "arxiv_recent_dc": "https://export.arxiv.org/api/query?search_query=cat%3Acs.DC&sortBy=submittedDate&sortOrder=descending&max_results=2",
@@ -143,12 +144,14 @@ def _read_public(approved_url, timeout, *, resolve=addresses, transport=None):
         return bytes(data)
 
 
-def parse_feed(data: bytes, *, research_brief=False) -> list[Item]:
+def parse_feed(data: bytes, *, research_brief=False, rss_only=False) -> list[Item]:
     if len(data) > MAX_BYTES:
         raise SourceFailure("oversized_response")
     root = ElementTree.fromstring(data, forbid_dtd=True)
     atom = "{http://www.w3.org/2005/Atom}"
     if research_brief and root.tag != atom + "feed":
+        raise SourceFailure("invalid_feed")
+    if rss_only and root.tag != "rss":
         raise SourceFailure("invalid_feed")
     if root.tag == atom + "feed":
         if not root.findtext(atom + "title"):
@@ -214,7 +217,9 @@ def acquire(source, approved, timeout, *, fetch=read_public_feed) -> SourceSnaps
         if source not in FEEDS or source not in approved:
             raise SourceFailure("scope_denied")
         items = parse_feed(
-            fetch(source, approved, timeout), research_brief=source == "arxiv_ai_pilot"
+            fetch(source, approved, timeout),
+            research_brief=source == "arxiv_ai_pilot",
+            rss_only=source == ARXIV_TITLE_FEED,
         )
         return SourceSnapshot(
             source=source, observed_at=observed, status="ok", items=items

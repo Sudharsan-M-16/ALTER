@@ -37,6 +37,10 @@ def test_abstract_digest_cap_change_and_incomplete_coverage():
 
     first = report([snap], {})
     assert first["status"] == "BASELINE" and len(first["reading_notes"]) == 5
+    card = first["reading_notes"][0]
+    assert "Title signals: MedShift." in card["why_read"]
+    assert "Abstract only" in card["basis"]
+    assert "reliability plot" in card["activity"]
     history = {snap.source: {i.id: fingerprint(i) for i in snap.items}}
     assert report([snap], history)["status"] == "NO_CHANGE"
     assert report([], history)["status"] == "UNKNOWN"

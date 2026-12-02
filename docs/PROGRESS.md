@@ -1,5 +1,13 @@
 # Project handoff · 30 November 2026
 
+## Integration and monitoring follow-up
+
+PR #1 merged as 996d4f1 and was deployed locally after a SQLite backup. Scheduler health was running. The existing contract remained ACTIVE at version 1 with its prior next due, grant and 40 checkpoint entries. The before/after checkpoint checksum matched. A normal manual run on that same approved source, run 8fadb91adc574af48e89cdd4cc0fc526, still returned HTTP 403 and UNKNOWN with zero retries and model calls. No checkpoint advancement followed. The saved pilot results remain public-source observations.
+
+Next operator action if arXiv continues denying access: request clarification via official arXiv support or separately approve an official category RSS grant for title-level discovery. The latter would require an explicit contract update, a review of coverage versus the existing abstract digest, and separate authorization for any abstract retrieval. No alternate feed was activated.
+
+Second batch branch research/intelligence-integration contains public ranking and four-route probe reports plus concept-specific abstract reading cues. Follow docs/RESEARCH.md and research/ranking/README.md. The live ranking policy remains the keyword heuristic. Independent human review, matched timing, held-out evaluation and genuine relevance ratings remain pending.
+
 ## 2 December · release and research audit
 
 Branch research/release-audit-20261202 contains this batch. The 82-test Fedora suite, Ruff lint and formatting, and pip check passed. One upstream test-client deprecation remains. The active workspace runs the previously published main checkout. Review and merge the branch before deploying the instrumentation there.

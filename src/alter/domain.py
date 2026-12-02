@@ -15,6 +15,7 @@ class Record(BaseModel):
 Key = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_-]{0,63}$")]
 Text = Annotated[str, Field(min_length=1, max_length=4096)]
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+ARXIV_TITLE_FEED = "arxiv_ai_titles"
 
 
 class Limits(Record):
@@ -215,6 +216,15 @@ class Scenario(Record):
 
     @model_validator(mode="after")
     def scoped(self) -> Self:
+        if ARXIV_TITLE_FEED in self.contract.source_policy.required_sources and (
+            self.source_mode != "live_feed"
+            or self.contract.source_policy.required_sources != [ARXIV_TITLE_FEED]
+            or self.contract.provider != "mock"
+            or self.contract.max_findings > 5
+        ):
+            raise ValueError(
+                "arXiv title discovery requires an isolated, deterministic feed grant capped at five findings"
+            )
         if self.contract.research_brief and (
             self.source_mode != "live_feed"
             or self.contract.source_policy.required_sources != ["arxiv_ai_pilot"]

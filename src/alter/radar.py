@@ -6,7 +6,14 @@ import json
 import re
 from pathlib import Path
 
-from .domain import Claim, Evidence, Scenario, SourceSnapshot, research_plan
+from .domain import (
+    ARXIV_TITLE_FEED,
+    Claim,
+    Evidence,
+    Scenario,
+    SourceSnapshot,
+    research_plan,
+)
 
 
 def canonical(value: object) -> bytes:
@@ -63,6 +70,10 @@ def material(case: Scenario, evidence: list[Evidence]) -> dict[str, Evidence]:
         from .brief import prioritize
 
         return prioritize(case, changes)
+    if case.contract.source_policy.required_sources == [ARXIV_TITLE_FEED]:
+        from .brief import prioritize
+
+        return prioritize(case, changes, titles_allowed=True)
     return changes
 
 
@@ -154,6 +165,11 @@ def verify(case: Scenario, evidence: list[Evidence], claims: list[Claim]) -> dic
         "limitations": [limits_note, "Exact excerpts and keyword materiality only."],
     }
     report["report_detail"] = case.contract.report_detail
+    if case.contract.source_policy.required_sources == [ARXIV_TITLE_FEED]:
+        report["limitations"] = [
+            "Title-only discovery from the separately approved arXiv category RSS window.",
+            "No abstracts or full papers were analyzed. Any change status applies to this RSS feed only; the Atom search is separate.",
+        ]
     if case.contract.research_brief:
         from .brief import cards
 
