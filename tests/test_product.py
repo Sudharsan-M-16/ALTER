@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from alter.api import application
+from alter.attention import notify
 from alter.domain import Scenario
 from alter.radar import load_case, run
 from alter.sources import acquire_workflow
@@ -40,6 +41,26 @@ def test_security(app):
         == 400
     )
     assert client.get("/api/v1/health").headers["X-Content-Type-Options"] == "nosniff"
+
+
+def test_inbox_places_open_review_before_newer_deliverable(app):
+    client, store = app
+    case = load_case(ROOT / "fixtures" / EXAMPLES["research_radar"])
+    contract = store.create(case)
+    store.activate(contract, 1)
+    first = store.enqueue(contract, "needs-review")
+    second = store.enqueue(contract, "deliverable")
+    with store.transaction() as sql:
+        notify(sql, store.now(), first, "UNKNOWN")
+        notify(sql, store.now() + 1, second, "VERIFIED")
+    decisions = client.get("/api/v1/decisions").json()
+    assert [d["run_id"] for d in decisions] == [first, second]
+    assert (
+        client.get(f"/api/v1/runs/{first}").json()["metrics"][
+            "current_review_decisions"
+        ]
+        == 1
+    )
 
 
 def test_compile_missing_and_inert(app):

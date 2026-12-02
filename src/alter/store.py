@@ -354,4 +354,41 @@ class Store:
                     (run,),
                 ).mappings()
             ]
+            data["metrics"] = run_metrics(
+                data,
+                db.exec_driver_sql(
+                    "SELECT kind, occurrences FROM decisions WHERE run_id=?", (run,)
+                ).all(),
+            )
             return data
+
+
+def run_metrics(data, decisions):
+    """Summarize existing observations. Retry and decision counts describe persisted rows."""
+    attempts, calls = data["attempts"], data["model_attempts"]
+    complete = bool(attempts) and all(a["ended"] is not None for a in attempts)
+    return {
+        "attempt_span_seconds": (
+            max(a["ended"] for a in attempts) - min(a["started"] for a in attempts)
+            if complete
+            else None
+        ),
+        "task_attempts": len(attempts),
+        "retries": sum(a["attempt"] > 1 for a in attempts),
+        "unsuccessful_attempts": sum(
+            a["state"] not in {"DONE", "RUNNING"} for a in attempts
+        ),
+        "model_reservations": len(calls),
+        "model_reservations_with_usage": sum(
+            c["input_tokens"] is not None and c["output_tokens"] is not None
+            for c in calls
+        ),
+        "known_input_tokens": sum(c["input_tokens"] or 0 for c in calls),
+        "known_output_tokens": sum(c["output_tokens"] or 0 for c in calls),
+        "verification_state": data["report"]["status"] if data["report"] else None,
+        "completion_state": data["state"],
+        "current_review_decisions": sum(
+            kind == "review_required" for kind, _ in decisions
+        ),
+        "grouped_duplicate_notifications": sum(count - 1 for _, count in decisions),
+    }
