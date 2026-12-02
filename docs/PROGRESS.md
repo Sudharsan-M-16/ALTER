@@ -1,5 +1,13 @@
 # Project handoff · 30 November 2026
 
+## 2 December · release and research audit
+
+Branch research/release-audit-20261202 contains this batch. The 82-test Fedora suite, Ruff lint and formatting, and pip check passed. One upstream test-client deprecation remains. The active workspace runs the previously published main checkout. Review and merge the branch before deploying the instrumentation there.
+
+Restarted the existing local scheduler after finding it offline. The latest due slot executed and arXiv returned HTTP 403. The pilot correctly recorded UNKNOWN, used zero model calls, and retained its 40-entry checkpoint. A previous successful manual run recorded NO_CHANGE. The existing source grant and five-item limit remain in force. Next pilot check: inspect the next eligible run and compare successful checkpoint hashes. A repeated HTTP 403 requires reviewing the approved source, not retrying through another endpoint.
+
+The run detail API now reports attempt span, retries, failed attempts, model reservations and observed tokens, verification state and grouped inbox counts. The inbox puts open review requests above open deliverables. The AI-assisted rule audit matched 24/24 permitted labels. A separate synthetic ranking harness recorded lexical and local reranking scores. Next research task: collect genuine pilot relevance ratings, then evaluate on later days. Human review and matched timing remain unrecorded, and the original held-out gate remains pending. See docs/VERIFICATION.md, docs/RESEARCH.md and research/ranking/README.md.
+
 Resume with docs/OPERATOR-HANDOFF.md. Collect genuine pilot relevance feedback and independent human labels/timings first. The proposed five-method ranking comparison is documented there for future research. The pilot and frozen benchmark remain in place.
 
 ## Latest pilot and release work

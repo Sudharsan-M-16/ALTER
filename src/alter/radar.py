@@ -98,10 +98,21 @@ def verify(case: Scenario, evidence: list[Evidence], claims: list[Claim]) -> dic
     for missing in sorted(required.keys() - accepted.keys()):
         issues.append(f"missing material finding: {missing}")
     successful = {snap.source for snap in case.snapshots if snap.status == "ok"}
+    unavailable = {
+        snap.source: snap.failure_reason
+        for snap in case.snapshots
+        if snap.status != "ok"
+    }
     for missing in sorted(
         set(case.contract.source_policy.required_sources) - successful
     ):
-        issues.append(f"required source unavailable: {missing}")
+        reason = unavailable.get(missing)
+        guidance = {
+            "http_403": "access denied by source; review the approved feed before requesting a retry",
+            "http_429": "source rate limit; wait for its cooldown",
+        }.get(reason)
+        issue = f"required source unavailable: {missing}"
+        issues.append(f"{issue} ({guidance})" if guidance else issue)
     baselines = sorted(successful - case.previous.keys())
     if issues:
         status = "PARTIAL" if accepted else "UNKNOWN"

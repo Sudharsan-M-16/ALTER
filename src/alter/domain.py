@@ -194,6 +194,7 @@ class SourceSnapshot(Record):
     status: Literal["ok", "unavailable"]
     items: list[Item] = Field(max_length=500)
     failure_reason: Key | None = None
+    retry_after_seconds: int | None = Field(default=None, ge=0, le=2147483647)
 
     @model_validator(mode="after")
     def consistent(self) -> Self:

@@ -292,7 +292,9 @@ def application(store: Store, provider=None, *, background=True):
                 "UPDATE decisions SET state='EXPIRED' WHERE state='OPEN' AND expires<=?",
                 (store.now(),),
             )
-        return rows("SELECT * FROM decisions ORDER BY id DESC")
+        return rows("""SELECT * FROM decisions ORDER BY
+            CASE WHEN state <> 'OPEN' THEN 2 WHEN kind = 'review_required' THEN 0 ELSE 1 END,
+            created DESC, id DESC""")
 
     @app.post(base + "/decisions/{key}/resolve")
     def resolve(key: str):

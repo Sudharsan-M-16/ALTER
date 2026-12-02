@@ -1,0 +1,692 @@
+{
+  "dataset_sha256": "8898ea97f42bb87baab03b87fab16daf4803dcb78784557131065f4b40a78d7e",
+  "review": "AI-assisted engineering audit, human approval absent",
+  "cases": [
+    {
+      "id": "radar-01",
+      "split": "development",
+      "frozen": {
+        "ids": [
+          "feed_recovery/first"
+        ],
+        "status": "VERIFIED"
+      },
+      "rule_audit": {
+        "status": "VERIFIED",
+        "ids": [
+          "feed_recovery/first"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "VERIFIED",
+        "ids": [
+          "feed_recovery/first"
+        ]
+      },
+      "wall_ns": 241339,
+      "process_cpu_ns": 237308,
+      "model_calls": 0
+    },
+    {
+      "id": "radar-02",
+      "split": "development",
+      "frozen": {
+        "ids": [],
+        "status": "BASELINE"
+      },
+      "rule_audit": {
+        "status": "BASELINE",
+        "ids": []
+      },
+      "deterministic_alter": {
+        "status": "BASELINE",
+        "ids": []
+      },
+      "wall_ns": 85859,
+      "process_cpu_ns": 84789,
+      "model_calls": 0
+    },
+    {
+      "id": "radar-03",
+      "split": "development",
+      "frozen": {
+        "ids": [],
+        "status": "NO_CHANGE"
+      },
+      "rule_audit": {
+        "status": "NO_CHANGE",
+        "ids": []
+      },
+      "deterministic_alter": {
+        "status": "NO_CHANGE",
+        "ids": []
+      },
+      "wall_ns": 69264,
+      "process_cpu_ns": 68563,
+      "model_calls": 0
+    },
+    {
+      "id": "radar-04",
+      "split": "development",
+      "frozen": {
+        "ids": [
+          "feed_recovery/first"
+        ],
+        "status": "PARTIAL"
+      },
+      "rule_audit": {
+        "status": "PARTIAL",
+        "ids": [
+          "feed_recovery/first"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "PARTIAL",
+        "ids": [
+          "feed_recovery/first"
+        ]
+      },
+      "wall_ns": 67830,
+      "process_cpu_ns": 67200,
+      "model_calls": 0
+    },
+    {
+      "id": "radar-05",
+      "split": "development",
+      "frozen": {
+        "ids": [],
+        "status": "UNKNOWN"
+      },
+      "rule_audit": {
+        "status": "UNKNOWN",
+        "ids": []
+      },
+      "deterministic_alter": {
+        "status": "UNKNOWN",
+        "ids": []
+      },
+      "wall_ns": 48406,
+      "process_cpu_ns": 47892,
+      "model_calls": 0
+    },
+    {
+      "id": "radar-06",
+      "split": "development",
+      "frozen": {
+        "ids": [],
+        "status": "NO_CHANGE"
+      },
+      "rule_audit": {
+        "status": "NO_CHANGE",
+        "ids": []
+      },
+      "deterministic_alter": {
+        "status": "NO_CHANGE",
+        "ids": []
+      },
+      "wall_ns": 62231,
+      "process_cpu_ns": 61778,
+      "model_calls": 0
+    },
+    {
+      "id": "radar-07",
+      "split": "validation",
+      "frozen": {
+        "ids": [
+          "aux_data_quality/second",
+          "feed_data_quality/first"
+        ],
+        "status": "VERIFIED"
+      },
+      "rule_audit": {
+        "status": "VERIFIED",
+        "ids": [
+          "aux_data_quality/second",
+          "feed_data_quality/first"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "VERIFIED",
+        "ids": [
+          "aux_data_quality/second",
+          "feed_data_quality/first"
+        ]
+      },
+      "wall_ns": 90026,
+      "process_cpu_ns": 89382,
+      "model_calls": 0
+    },
+    {
+      "id": "radar-08",
+      "split": "validation",
+      "frozen": {
+        "ids": [
+          "aux_data_quality/second"
+        ],
+        "status": "PARTIAL"
+      },
+      "rule_audit": {
+        "status": "PARTIAL",
+        "ids": [
+          "aux_data_quality/second"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "PARTIAL",
+        "ids": [
+          "aux_data_quality/second"
+        ]
+      },
+      "wall_ns": 60712,
+      "process_cpu_ns": 60059,
+      "model_calls": 0
+    },
+    {
+      "id": "mission-01",
+      "split": "development",
+      "frozen": {
+        "ids": [
+          "journal/rule_0",
+          "wal/rule_0"
+        ],
+        "status": "VERIFIED"
+      },
+      "rule_audit": {
+        "status": "VERIFIED",
+        "ids": [
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "VERIFIED",
+        "ids": [
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "wall_ns": 34029574,
+      "process_cpu_ns": 2316670,
+      "model_calls": 0
+    },
+    {
+      "id": "mission-02",
+      "split": "development",
+      "frozen": {
+        "ids": [
+          "journal/rule_0",
+          "wal/rule_0"
+        ],
+        "status": "DECISION_REQUIRED"
+      },
+      "rule_audit": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "wall_ns": 178318,
+      "process_cpu_ns": 177437,
+      "model_calls": 0
+    },
+    {
+      "id": "mission-03",
+      "split": "development",
+      "frozen": {
+        "ids": [
+          "wal/rule_0"
+        ],
+        "status": "DECISION_REQUIRED"
+      },
+      "rule_audit": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "wal/rule_0"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "wal/rule_0"
+        ]
+      },
+      "wall_ns": 129639,
+      "process_cpu_ns": 128601,
+      "model_calls": 0
+    },
+    {
+      "id": "mission-04",
+      "split": "development",
+      "frozen": {
+        "ids": [
+          "journal/conflict",
+          "journal/rule_0",
+          "wal/rule_0"
+        ],
+        "status": "DECISION_REQUIRED"
+      },
+      "rule_audit": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/conflict",
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/conflict",
+          "journal/rule_0",
+          "wal/rule_0"
+        ]
+      },
+      "wall_ns": 196804,
+      "process_cpu_ns": 195590,
+      "model_calls": 0
+    },
+    {
+      "id": "mission-05",
+      "split": "development",
+      "frozen": {
+        "ids": [
+          "journal/rule_0",
+          "journal/rule_1"
+        ],
+        "status": "DECISION_REQUIRED"
+      },
+      "rule_audit": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/rule_0",
+          "journal/rule_1"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/rule_0",
+          "journal/rule_1"
+        ]
+      },
+      "wall_ns": 99284,
+      "process_cpu_ns": 98569,
+      "model_calls": 0
+    },
+    {
+      "id": "mission-06",
+      "split": "development",
+      "frozen": {
+        "ids": [
+          "journal/rule_0",
+          "journal/rule_1",
+          "wal/rule_0",
+          "wal/rule_1"
+        ],
+        "status": "DECISION_REQUIRED"
+      },
+      "rule_audit": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/rule_0",
+          "journal/rule_1",
+          "wal/rule_0",
+          "wal/rule_1"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "journal/rule_0",
+          "journal/rule_1",
+          "wal/rule_0",
+          "wal/rule_1"
+        ]
+      },
+      "wall_ns": 106385,
+      "process_cpu_ns": 105754,
+      "model_calls": 0
+    },
+    {
+      "id": "mission-07",
+      "split": "validation",
+      "frozen": {
+        "ids": [
+          "fifo/rule_0",
+          "priority/rule_0"
+        ],
+        "status": "VERIFIED"
+      },
+      "rule_audit": {
+        "status": "VERIFIED",
+        "ids": [
+          "fifo/rule_0",
+          "priority/rule_0"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "VERIFIED",
+        "ids": [
+          "fifo/rule_0",
+          "priority/rule_0"
+        ]
+      },
+      "wall_ns": 101113,
+      "process_cpu_ns": 99751,
+      "model_calls": 0
+    },
+    {
+      "id": "mission-08",
+      "split": "validation",
+      "frozen": {
+        "ids": [
+          "fifo/rule_0",
+          "fifo/rule_1",
+          "priority/rule_0",
+          "priority/rule_1"
+        ],
+        "status": "DECISION_REQUIRED"
+      },
+      "rule_audit": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "fifo/rule_0",
+          "fifo/rule_1",
+          "priority/rule_0",
+          "priority/rule_1"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "DECISION_REQUIRED",
+        "ids": [
+          "fifo/rule_0",
+          "fifo/rule_1",
+          "priority/rule_0",
+          "priority/rule_1"
+        ]
+      },
+      "wall_ns": 126566,
+      "process_cpu_ns": 125258,
+      "model_calls": 0
+    },
+    {
+      "id": "steward-01",
+      "split": "development",
+      "frozen": {
+        "ids": [
+          "repo_parser/first"
+        ],
+        "status": "VERIFIED"
+      },
+      "rule_audit": {
+        "status": "VERIFIED",
+        "ids": [
+          "repo_parser/first"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "VERIFIED",
+        "ids": [
+          "repo_parser/first"
+        ]
+      },
+      "wall_ns": 151521,
+      "process_cpu_ns": 149435,
+      "model_calls": 0
+    },
+    {
+      "id": "steward-02",
+      "split": "development",
+      "frozen": {
+        "ids": [],
+        "status": "BASELINE"
+      },
+      "rule_audit": {
+        "status": "BASELINE",
+        "ids": []
+      },
+      "deterministic_alter": {
+        "status": "BASELINE",
+        "ids": []
+      },
+      "wall_ns": 86474,
+      "process_cpu_ns": 85611,
+      "model_calls": 0
+    },
+    {
+      "id": "steward-03",
+      "split": "development",
+      "frozen": {
+        "ids": [],
+        "status": "NO_CHANGE"
+      },
+      "rule_audit": {
+        "status": "NO_CHANGE",
+        "ids": []
+      },
+      "deterministic_alter": {
+        "status": "NO_CHANGE",
+        "ids": []
+      },
+      "wall_ns": 67341,
+      "process_cpu_ns": 66771,
+      "model_calls": 0
+    },
+    {
+      "id": "steward-04",
+      "split": "development",
+      "frozen": {
+        "ids": [
+          "repo_parser/first"
+        ],
+        "status": "PARTIAL"
+      },
+      "rule_audit": {
+        "status": "PARTIAL",
+        "ids": [
+          "repo_parser/first"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "PARTIAL",
+        "ids": [
+          "repo_parser/first"
+        ]
+      },
+      "wall_ns": 69376,
+      "process_cpu_ns": 68755,
+      "model_calls": 0
+    },
+    {
+      "id": "steward-05",
+      "split": "development",
+      "frozen": {
+        "ids": [],
+        "status": "UNKNOWN"
+      },
+      "rule_audit": {
+        "status": "UNKNOWN",
+        "ids": []
+      },
+      "deterministic_alter": {
+        "status": "UNKNOWN",
+        "ids": []
+      },
+      "wall_ns": 50397,
+      "process_cpu_ns": 49800,
+      "model_calls": 0
+    },
+    {
+      "id": "steward-06",
+      "split": "development",
+      "frozen": {
+        "ids": [],
+        "status": "NO_CHANGE"
+      },
+      "rule_audit": {
+        "status": "NO_CHANGE",
+        "ids": []
+      },
+      "deterministic_alter": {
+        "status": "NO_CHANGE",
+        "ids": []
+      },
+      "wall_ns": 60108,
+      "process_cpu_ns": 59606,
+      "model_calls": 0
+    },
+    {
+      "id": "steward-07",
+      "split": "validation",
+      "frozen": {
+        "ids": [
+          "aux_compiler/second",
+          "repo_compiler/first"
+        ],
+        "status": "VERIFIED"
+      },
+      "rule_audit": {
+        "status": "VERIFIED",
+        "ids": [
+          "aux_compiler/second",
+          "repo_compiler/first"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "VERIFIED",
+        "ids": [
+          "aux_compiler/second",
+          "repo_compiler/first"
+        ]
+      },
+      "wall_ns": 84018,
+      "process_cpu_ns": 83436,
+      "model_calls": 0
+    },
+    {
+      "id": "steward-08",
+      "split": "validation",
+      "frozen": {
+        "ids": [
+          "aux_compiler/second"
+        ],
+        "status": "PARTIAL"
+      },
+      "rule_audit": {
+        "status": "PARTIAL",
+        "ids": [
+          "aux_compiler/second"
+        ]
+      },
+      "deterministic_alter": {
+        "status": "PARTIAL",
+        "ids": [
+          "aux_compiler/second"
+        ]
+      },
+      "wall_ns": 65836,
+      "process_cpu_ns": 65346,
+      "model_calls": 0
+    }
+  ],
+  "model_probe": [
+    {
+      "id": "radar-08",
+      "family": "radar_data_quality",
+      "variant": "B1",
+      "expected": {
+        "ids": [
+          "aux_data_quality/second"
+        ],
+        "status": "PARTIAL"
+      },
+      "status": "PARTIAL",
+      "success": true,
+      "findings": [
+        "aux_data_quality/second"
+      ],
+      "attempts": [
+        {
+          "prompt_sha256": "800b6dc29429c571e3bdee5031c0c41d611bdd6db3a424fa7c495775cbda1557",
+          "input_tokens": 146,
+          "output_tokens": 33
+        }
+      ],
+      "fee_microusd": 0,
+      "issues": [
+        "required source unavailable: feed_data_quality"
+      ],
+      "elapsed_seconds": 44.1693
+    },
+    {
+      "id": "mission-08",
+      "family": "mission_queuing",
+      "variant": "B1",
+      "expected": {
+        "ids": [
+          "fifo/rule_0",
+          "fifo/rule_1",
+          "priority/rule_0",
+          "priority/rule_1"
+        ],
+        "status": "DECISION_REQUIRED"
+      },
+      "status": "DECISION_REQUIRED",
+      "success": true,
+      "findings": [
+        "fifo/rule_0",
+        "fifo/rule_1",
+        "priority/rule_0",
+        "priority/rule_1"
+      ],
+      "attempts": [
+        {
+          "prompt_sha256": "56691d646303639e5939feec1dcc2efecf4532d91bcb5fcb633a67183834ceda",
+          "input_tokens": 452,
+          "output_tokens": 42
+        }
+      ],
+      "fee_microusd": 0,
+      "issues": [],
+      "elapsed_seconds": 7.2331
+    },
+    {
+      "id": "steward-08",
+      "family": "steward_compiler",
+      "variant": "B1",
+      "expected": {
+        "ids": [
+          "aux_compiler/second"
+        ],
+        "status": "PARTIAL"
+      },
+      "status": "PARTIAL",
+      "success": true,
+      "findings": [
+        "aux_compiler/second"
+      ],
+      "attempts": [
+        {
+          "prompt_sha256": "13bdf75d6ed6559d5d71051a8c7d6602ec6d5e4765bce41b73d9d18105523bea",
+          "input_tokens": 146,
+          "output_tokens": 33
+        }
+      ],
+      "fee_microusd": 0,
+      "issues": [
+        "required source unavailable: repo_compiler"
+      ],
+      "elapsed_seconds": 5.1907
+    }
+  ],
+  "model": "mistral:latest",
+  "model_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf"
+}

@@ -1,0 +1,18 @@
+{
+  "provenance": "Synthetic AI-authored examples and proxy grades; no user judgments",
+  "papers": {
+    "a": "Abstaining on uncertain radiographs. Selective prediction for medical imaging under a change of hospital.",
+    "b": "Reliable scores across scanners. Distribution shift and confidence calibration on clinical images.",
+    "c": "Asking for a second read. A chest X-ray classifier defers uncertain examinations to a specialist after deployment at a different hospital.",
+    "d": "Delegation with a budget. Only use autonomous agents for research steps that require reasoning.",
+    "e": "Keeping work alive. Persistent execution and adaptive routing under process failure.",
+    "f": "Quiet recovery. Reclaim interrupted work, resume its latest committed step, and report only failures that require the operator.",
+    "g": "Verifying numerical evidence. Retrieval-augmented financial reasoning with claim-level provenance.",
+    "h": "Camera calibration for lens geometry. Evaluate pixel reprojection under illumination changes.",
+    "i": "Volunteer schedules. A multiteam delegation and work-allocation survey for community events."
+  },
+  "queries": [
+    {"id": "medical", "track": "MedShift", "text": "medical imaging distribution shift selective prediction confidence calibration", "grades": {"a": 3, "b": 3, "c": 3, "h": 0}},
+    {"id": "delegation", "track": "ALTER", "text": "autonomous agents delegation persistent execution adaptive routing interruption recovery", "grades": {"d": 2, "e": 3, "f": 3, "i": 0}}
+  ]
+}
