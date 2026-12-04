@@ -37,6 +37,13 @@ class Worker:
     def claim(self) -> Work | None:
         with self.store.transaction() as sql:
             now = self.store.now()
+            expired = (
+                sql("SELECT id FROM runs WHERE state='OPEN' AND deadline<=?", (now,))
+                .scalars()
+                .all()
+            )
+            for run in expired:
+                self.store.stop_run(sql, run, "TIMED_OUT")
             # Serialize runs of the same responsibility so the next snapshot sees its predecessor.
             runs = sql("""SELECT r.id,r.contract_id,r.version,r.snapshot,r.deadline,r.history FROM runs r
                 WHERE r.state='OPEN' AND NOT EXISTS(SELECT 1 FROM runs older WHERE
@@ -46,9 +53,6 @@ class Worker:
                 "SELECT count(*) FROM tasks WHERE state='RUNNING' AND expires>?", (now,)
             ).scalar_one()
             for run, key, version, snapshot, deadline, history in runs:
-                if now >= deadline:
-                    self.store.stop_run(sql, run, "TIMED_OUT")
-                    continue
                 case = Scenario.model_validate_json(snapshot)
                 rows = (
                     sql("SELECT * FROM tasks WHERE run_id=? ORDER BY rowid", (run,))
@@ -386,10 +390,11 @@ class Worker:
         self.finish(work, result)
         return True
 
-    def drain(self):
+    def drain(self, should_stop=None):
         def consume():
-            while self.step():
-                pass
+            while should_stop is None or not should_stop():
+                if not self.step():
+                    return
 
         with ThreadPoolExecutor(max_workers=3) as pool:
             futures = [pool.submit(consume) for _ in range(3)]

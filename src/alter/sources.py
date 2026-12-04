@@ -16,7 +16,7 @@ from defusedxml import ElementTree
 from defusedxml.common import DefusedXmlException
 from pydantic import ValidationError
 
-from .domain import ARXIV_TITLE_FEED, Item, SourceSnapshot
+from .domain import ARXIV_TITLE_FEED, ARXIV_TITLE_MAX_ENTRIES, Item, SourceSnapshot
 from .radar import sha
 
 FEEDS = {
@@ -52,6 +52,7 @@ DOCS = {
     ),
 }
 MAX_BYTES = 1_048_576
+ARXIV_TITLE_MAX_BYTES = 4 * MAX_BYTES
 ARTICLE = re.compile(r"https://arxiv\.org/abs/(\d{4}\.\d{4,5})(?:v\d+)?\Z")
 
 
@@ -88,6 +89,9 @@ def read_public_feed(source, approved, timeout, *, resolve=addresses, transport=
 
 
 def _read_public(approved_url, timeout, *, resolve=addresses, transport=None):
+    max_bytes = (
+        ARXIV_TITLE_MAX_BYTES if approved_url == FEEDS[ARXIV_TITLE_FEED] else MAX_BYTES
+    )
     url = urlsplit(approved_url)
     if url.scheme != "https" or url.hostname not in {
         "rss.arxiv.org",
@@ -136,7 +140,7 @@ def _read_public(approved_url, timeout, *, resolve=addresses, transport=None):
             raise SourceFailure("unexpected_encoding")
         data = bytearray()
         for chunk in response.iter_raw(chunk_size=16384):
-            if len(data) + len(chunk) > MAX_BYTES:
+            if len(data) + len(chunk) > max_bytes:
                 raise SourceFailure("oversized_response")
             if time.monotonic() - start >= timeout:
                 raise SourceFailure("timeout")
@@ -145,7 +149,7 @@ def _read_public(approved_url, timeout, *, resolve=addresses, transport=None):
 
 
 def parse_feed(data: bytes, *, research_brief=False, rss_only=False) -> list[Item]:
-    if len(data) > MAX_BYTES:
+    if len(data) > (ARXIV_TITLE_MAX_BYTES if rss_only else MAX_BYTES):
         raise SourceFailure("oversized_response")
     root = ElementTree.fromstring(data, forbid_dtd=True)
     atom = "{http://www.w3.org/2005/Atom}"
@@ -192,7 +196,7 @@ def parse_feed(data: bytes, *, research_brief=False, rss_only=False) -> list[Ite
     if root.tag != "rss" or channel is None or not channel.findtext("title"):
         raise SourceFailure("invalid_feed")
     entries = channel.findall("item")
-    if len(entries) > 500:
+    if len(entries) > (ARXIV_TITLE_MAX_ENTRIES if rss_only else 500):
         raise SourceFailure("too_many_items")
     items = []
     for entry in entries:

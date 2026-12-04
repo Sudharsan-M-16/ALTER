@@ -16,6 +16,7 @@ Key = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_-]{0,63}$")]
 Text = Annotated[str, Field(min_length=1, max_length=4096)]
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 ARXIV_TITLE_FEED = "arxiv_ai_titles"
+ARXIV_TITLE_MAX_ENTRIES = 2000
 
 
 class Limits(Record):
@@ -193,12 +194,14 @@ class SourceSnapshot(Record):
     source: Key
     observed_at: Annotated[str, Field(pattern=r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")]
     status: Literal["ok", "unavailable"]
-    items: list[Item] = Field(max_length=500)
+    items: list[Item] = Field(max_length=ARXIV_TITLE_MAX_ENTRIES)
     failure_reason: Key | None = None
     retry_after_seconds: int | None = Field(default=None, ge=0, le=2147483647)
 
     @model_validator(mode="after")
     def consistent(self) -> Self:
+        if self.source != ARXIV_TITLE_FEED and len(self.items) > 500:
+            raise ValueError("source snapshot exceeds entry limit")
         if self.status == "unavailable" and self.items:
             raise ValueError("unavailable source contains observations")
         if len({item.id for item in self.items}) != len(self.items):
