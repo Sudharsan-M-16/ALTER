@@ -1,5 +1,11 @@
 # Project handoff · 30 November 2026
 
+## 4 December · reliability and security upgrade
+
+Branch upgrade/reliability-security extends RC1. Start with docs/RELIABILITY-REPORT.md, docs/REQUIREMENTS-AUDIT.md and docs/THREAT-MODEL.md. The offline matrix passed 100/100, the full Fedora suite passed 190 tests, and pip check and Ruff passed. One existing Starlette test-client deprecation warning persists. The sealed ALTERBench digest matched. The local inference probe and the isolated live RSS recovery observation are preserved alongside prior negative results.
+
+The next pilot check is an ordinary scheduled RSS slot using the tested bounds after deployment. Interpret incomplete sources as UNKNOWN. The Atom grant, title-only fallback and original checkpoint are distinct. The next scientific tasks are independent human labels, matched timing and pilot relevance ratings. No paid cost or scientific acceptance threshold was changed.
+
 ## v0.1.0-rc.1 · engineering handoff
 
 See docs/RELEASE-RC1.md first. PR #2 merged at 381413b and was deployed from a clean fast-forward after backing up the runtime database. The original pilot preserved its checkpoint. The separately approved RSS fallback is active, but two permitted reads timed out. The intermediate request was blocked by cooldown. All reported UNKNOWN. Next operator action is to inspect the next authorized scheduled source run. No alternate endpoints are approved outside the current grants.
