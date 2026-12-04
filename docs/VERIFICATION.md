@@ -1,5 +1,7 @@
 # v0.1 local release-candidate verification · 30 November 2026
 
+The post-RC1 [requirements audit](REQUIREMENTS-AUDIT.md) records status for every MVP criterion. The [reliability report](RELIABILITY-REPORT.md) carries the 190-test release result, 100-case benchmark, live RSS recovery evidence and unresolved human evaluation gates.
+
 ## RC1 closeout
 
 [Release evidence](RELEASE-RC1.md) extends the matrix below. MVP-03 retained the observed pilot checkpoint and scheduler after deployment. MVP-06 comparisons now cover semantic and conflicting inputs. MVP-07 and MVP-08 distinguish authorized title-only RSS discovery from the abstract Atom route, with timeout, cooldown, cap and coverage checks. MVP-14 retains prior live workflow demonstrations, while current RSS recovery remains unavailable. MVP-15 retains the original held-out gate. The final branch passed 85 tests, Ruff and pip check.

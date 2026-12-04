@@ -310,6 +310,7 @@ class Store:
 
     def inspect(self, run):
         with self.engine.connect() as db:
+            db.exec_driver_sql("BEGIN")
             row = (
                 db.exec_driver_sql(
                     "SELECT id,contract_id,version,slot,state,deadline FROM runs WHERE id=?",
@@ -328,10 +329,15 @@ class Store:
                     (run,),
                 ).mappings()
             ]
-            payload = db.exec_driver_sql(
-                "SELECT report FROM artifacts WHERE run_id=?", (run,)
-            ).scalar()
-            data["report"] = json.loads(payload) if payload else None
+            artifact = db.exec_driver_sql(
+                "SELECT digest, report FROM artifacts WHERE run_id=?", (run,)
+            ).first()
+            if (
+                artifact is not None
+                and sha(artifact.report.encode()) != artifact.digest
+            ):
+                raise ValueError("stored report failed its integrity check")
+            data["report"] = json.loads(artifact.report) if artifact else None
             data["attention"] = [
                 dict(r)
                 for r in db.exec_driver_sql(

@@ -3,7 +3,7 @@ from pydantic import ValidationError
 
 from alter.domain import ARXIV_TITLE_FEED, Scenario
 from alter.radar import collect, fake_provider, material, verify
-from alter.sources import acquire
+from alter.sources import MAX_BYTES, SourceFailure, acquire, parse_feed
 from alter.templates import Request, compile_request
 
 
@@ -47,3 +47,19 @@ def test_rss_fallback_preserves_title_scope_and_coverage():
     data["contract"]["max_findings"] = 6
     with pytest.raises(ValidationError, match="five findings"):
         Scenario.model_validate(data)
+
+
+def test_large_official_title_feed_ignores_description_but_remains_bounded():
+    items = "".join(
+        f"<item><title>Calibration {i}</title><link>https://arxiv.org/abs/2611.{i:05}</link>"
+        f"<description>{'x' * 2100}</description></item>"
+        for i in range(550)
+    )
+    payload = f"<rss><channel><title>arXiv</title>{items}</channel></rss>".encode()
+    assert len(payload) > MAX_BYTES
+    with pytest.raises(SourceFailure, match="oversized_response"):
+        parse_feed(payload)
+    rows = parse_feed(payload, rss_only=True)
+    assert len(rows) == 550 and all(not row.abstract for row in rows)
+    with pytest.raises(SourceFailure, match="oversized_response"):
+        parse_feed(b"x" * (4 * MAX_BYTES + 1), rss_only=True)

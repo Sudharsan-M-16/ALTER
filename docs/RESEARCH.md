@@ -1,5 +1,7 @@
 # Research record
 
+The separate [reliability and security engineering report](RELIABILITY-REPORT.md) records the 100-case engineering matrix, matched local Mistral probe and real pilot history. Its data and conclusions are distinct from frozen ALTERBench and independent human evaluation.
+
 The final RC1 experiments and their limits are in docs/RELEASE-RC1.md. Constrained Mistral improved structured validity in a paired rerun. No ranking variant was activated. The sufficient-intelligence probe reports verified citation quality separately from choice accuracy.
 
 ## Second local experiment batch

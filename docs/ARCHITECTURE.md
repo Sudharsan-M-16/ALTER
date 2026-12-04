@@ -1,5 +1,7 @@
 # Implemented architecture
 
+The reliability upgrade sweeps queued deadlines before claiming, retries SQLite contention, stops new claims at graceful shutdown, and checks report integrity inside a consistent read transaction. The combined authorized title RSS window has its own capped input bounds and separate history. For recovery behavior, telemetry limits and explicit residual risks, see docs/RELIABILITY-REPORT.md and docs/THREAT-MODEL.md.
+
 The title-only fallback is a separate RSS source and responsibility. Its contract enforces an isolated feed grant and a five-finding display cap. ArXiv slots now share a persisted 15-second dispatch interval inside each database as well as source-specific cooldowns. A valid empty RSS read can establish a baseline. An unavailable read yields UNKNOWN and does not move the checkpoint. Refer to docs/RELEASE-RC1.md for the scope of the live checks and ranking experiments.
 
 Source reads carry sanitized failure categories. A valid Retry-After on a retriable response can extend the persisted source cooldown. A retry still requires time before both the deadline and grant expiry. HTTP 403 yields actionable unavailable coverage. The current worker's source slots are per source or repository; arXiv deployments with multiple simultaneous subscriptions must also enforce the provider's aggregate single-connection rule.

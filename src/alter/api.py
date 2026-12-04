@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import json
 import secrets
+import sqlite3
 import time
 from contextlib import asynccontextmanager
 from threading import Event, Thread
@@ -14,6 +15,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field, ValidationError
+from sqlalchemy.exc import OperationalError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import attention
@@ -64,11 +66,17 @@ def application(store: Store, provider=None, *, background=True):
 
     def loop():
         worker = Worker(store, provider=provider)
-        health["scheduler"] = "running"
         try:
             while not stop.is_set():
-                store.tick()
-                worker.drain()
+                health["scheduler"] = "running"
+                try:
+                    store.tick()
+                    worker.drain(stop.is_set)
+                except OperationalError as error:
+                    code = getattr(error.orig, "sqlite_errorcode", 0)
+                    if code & 0xFF not in {sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED}:
+                        raise
+                    health["scheduler"] = "database_busy"
                 stop.wait(1)
         except Exception:
             health["scheduler"] = "failed"
@@ -80,11 +88,13 @@ def application(store: Store, provider=None, *, background=True):
         thread = Thread(target=loop, name="alter-scheduler", daemon=True)
         if background:
             thread.start()
-        yield
-        stop.set()
-        if background:
-            thread.join()
-        store.engine.dispose()
+        try:
+            yield
+        finally:
+            stop.set()
+            if background:
+                thread.join()
+            store.engine.dispose()
 
     app = FastAPI(
         title="ALTER",

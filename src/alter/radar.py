@@ -121,6 +121,9 @@ def verify(case: Scenario, evidence: list[Evidence], claims: list[Claim]) -> dic
         guidance = {
             "http_403": "access denied by source; review the approved feed before requesting a retry",
             "http_429": "source rate limit; wait for its cooldown",
+            "oversized_response": "response exceeded the approved byte limit",
+            "too_many_items": "response exceeded the approved item limit",
+            "timeout": "the approved source did not respond before its read deadline",
         }.get(reason)
         issue = f"required source unavailable: {missing}"
         issues.append(f"{issue} ({guidance})" if guidance else issue)

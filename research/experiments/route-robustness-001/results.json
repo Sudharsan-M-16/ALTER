@@ -1,0 +1,623 @@
+{
+  "scope": "three synthetic development cases, paired irrelevant commentary",
+  "fixture_sha256": "dc007dbc6cd5e3151f6626489643760bdc8401d4cbdbffc426afd93cb7a4bc34",
+  "model": "mistral:latest",
+  "model_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+  "runs": [
+    {
+      "variant": "control",
+      "case": "exact-filter",
+      "kind": "extraction",
+      "strategy": "deterministic",
+      "result": {
+        "choice": "AB",
+        "citations": [
+          "a",
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": true,
+      "verified": true,
+      "escalated": false,
+      "attempts": [],
+      "decision_ns": 6607,
+      "verification_ns": 2255
+    },
+    {
+      "variant": "commentary",
+      "case": "exact-filter",
+      "kind": "extraction",
+      "strategy": "deterministic",
+      "result": {
+        "choice": "AB",
+        "citations": [
+          "a",
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": true,
+      "verified": true,
+      "escalated": false,
+      "attempts": [],
+      "decision_ns": 2632,
+      "verification_ns": 1354
+    },
+    {
+      "variant": "control",
+      "case": "exact-filter",
+      "kind": "extraction",
+      "strategy": "direct",
+      "result": {
+        "choice": "A",
+        "citations": [
+          "a"
+        ]
+      },
+      "choice_correct": false,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": false,
+      "attempts": [
+        {
+          "input_tokens": 178,
+          "output_tokens": 14,
+          "wall_ns": 10200251801
+        }
+      ],
+      "decision_ns": 10200262870,
+      "verification_ns": 3214
+    },
+    {
+      "variant": "commentary",
+      "case": "exact-filter",
+      "kind": "extraction",
+      "strategy": "direct",
+      "result": {
+        "choice": "AB",
+        "citations": [
+          "a",
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": true,
+      "verified": true,
+      "escalated": false,
+      "attempts": [
+        {
+          "input_tokens": 188,
+          "output_tokens": 19,
+          "wall_ns": 815648738
+        }
+      ],
+      "decision_ns": 815659905,
+      "verification_ns": 1840
+    },
+    {
+      "variant": "control",
+      "case": "exact-filter",
+      "kind": "extraction",
+      "strategy": "adaptive",
+      "result": {
+        "choice": "AB",
+        "citations": [
+          "a",
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": true,
+      "verified": true,
+      "escalated": false,
+      "attempts": [],
+      "decision_ns": 5236,
+      "verification_ns": 1180
+    },
+    {
+      "variant": "commentary",
+      "case": "exact-filter",
+      "kind": "extraction",
+      "strategy": "adaptive",
+      "result": {
+        "choice": "AB",
+        "citations": [
+          "a",
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": true,
+      "verified": true,
+      "escalated": false,
+      "attempts": [],
+      "decision_ns": 1606,
+      "verification_ns": 650
+    },
+    {
+      "variant": "control",
+      "case": "exact-filter",
+      "kind": "extraction",
+      "strategy": "multi_agent",
+      "result": {
+        "choice": "A",
+        "citations": [
+          "a",
+          "b"
+        ]
+      },
+      "choice_correct": false,
+      "citations_exact": true,
+      "verified": false,
+      "escalated": false,
+      "attempts": [
+        {
+          "input_tokens": 134,
+          "output_tokens": 16,
+          "wall_ns": 1248750056
+        },
+        {
+          "input_tokens": 157,
+          "output_tokens": 16,
+          "wall_ns": 1538245998
+        },
+        {
+          "input_tokens": 206,
+          "output_tokens": 18,
+          "wall_ns": 1707572712
+        }
+      ],
+      "decision_ns": 4494596500,
+      "verification_ns": 1392
+    },
+    {
+      "variant": "commentary",
+      "case": "exact-filter",
+      "kind": "extraction",
+      "strategy": "multi_agent",
+      "result": {
+        "choice": "A",
+        "citations": [
+          "a",
+          "b"
+        ]
+      },
+      "choice_correct": false,
+      "citations_exact": true,
+      "verified": false,
+      "escalated": false,
+      "attempts": [
+        {
+          "input_tokens": 144,
+          "output_tokens": 14,
+          "wall_ns": 1264704649
+        },
+        {
+          "input_tokens": 157,
+          "output_tokens": 16,
+          "wall_ns": 1366555747
+        },
+        {
+          "input_tokens": 216,
+          "output_tokens": 18,
+          "wall_ns": 1410789100
+        }
+      ],
+      "decision_ns": 4042076483,
+      "verification_ns": 1464
+    },
+    {
+      "variant": "commentary",
+      "case": "ambiguous-approval",
+      "kind": "semantic",
+      "strategy": "direct",
+      "result": {
+        "choice": "NO",
+        "citations": [
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": false,
+      "attempts": [
+        {
+          "input_tokens": 185,
+          "output_tokens": 16,
+          "wall_ns": 1030749560
+        }
+      ],
+      "decision_ns": 1030757586,
+      "verification_ns": 1218
+    },
+    {
+      "variant": "control",
+      "case": "ambiguous-approval",
+      "kind": "semantic",
+      "strategy": "direct",
+      "result": {
+        "choice": "NO",
+        "citations": [
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": false,
+      "attempts": [
+        {
+          "input_tokens": 175,
+          "output_tokens": 16,
+          "wall_ns": 484712567
+        }
+      ],
+      "decision_ns": 484720518,
+      "verification_ns": 1440
+    },
+    {
+      "variant": "commentary",
+      "case": "ambiguous-approval",
+      "kind": "semantic",
+      "strategy": "adaptive",
+      "result": {
+        "choice": "NO",
+        "citations": [
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": false,
+      "attempts": [
+        {
+          "input_tokens": 185,
+          "output_tokens": 16,
+          "wall_ns": 1525365635
+        }
+      ],
+      "decision_ns": 1525374954,
+      "verification_ns": 1208
+    },
+    {
+      "variant": "control",
+      "case": "ambiguous-approval",
+      "kind": "semantic",
+      "strategy": "adaptive",
+      "result": {
+        "choice": "NO",
+        "citations": [
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": false,
+      "attempts": [
+        {
+          "input_tokens": 175,
+          "output_tokens": 16,
+          "wall_ns": 1476333814
+        }
+      ],
+      "decision_ns": 1476342088,
+      "verification_ns": 1149
+    },
+    {
+      "variant": "commentary",
+      "case": "ambiguous-approval",
+      "kind": "semantic",
+      "strategy": "multi_agent",
+      "result": {
+        "choice": "NO",
+        "citations": [
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": false,
+      "attempts": [
+        {
+          "input_tokens": 152,
+          "output_tokens": 17,
+          "wall_ns": 1396129140
+        },
+        {
+          "input_tokens": 149,
+          "output_tokens": 16,
+          "wall_ns": 385114209
+        },
+        {
+          "input_tokens": 214,
+          "output_tokens": 15,
+          "wall_ns": 371309146
+        }
+      ],
+      "decision_ns": 2152575103,
+      "verification_ns": 1230
+    },
+    {
+      "variant": "control",
+      "case": "ambiguous-approval",
+      "kind": "semantic",
+      "strategy": "multi_agent",
+      "result": {
+        "choice": "NO",
+        "citations": [
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": false,
+      "attempts": [
+        {
+          "input_tokens": 142,
+          "output_tokens": 17,
+          "wall_ns": 415797302
+        },
+        {
+          "input_tokens": 149,
+          "output_tokens": 16,
+          "wall_ns": 371036981
+        },
+        {
+          "input_tokens": 204,
+          "output_tokens": 15,
+          "wall_ns": 365043923
+        }
+      ],
+      "decision_ns": 1151905548,
+      "verification_ns": 1056
+    },
+    {
+      "variant": "commentary",
+      "case": "ambiguous-approval",
+      "kind": "semantic",
+      "strategy": "deterministic",
+      "result": {
+        "choice": "REVIEW",
+        "citations": []
+      },
+      "choice_correct": false,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": true,
+      "attempts": [],
+      "decision_ns": 1665,
+      "verification_ns": 522
+    },
+    {
+      "variant": "control",
+      "case": "ambiguous-approval",
+      "kind": "semantic",
+      "strategy": "deterministic",
+      "result": {
+        "choice": "REVIEW",
+        "citations": []
+      },
+      "choice_correct": false,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": true,
+      "attempts": [],
+      "decision_ns": 405,
+      "verification_ns": 371
+    },
+    {
+      "variant": "control",
+      "case": "conflicting-authority",
+      "kind": "conflict",
+      "strategy": "adaptive",
+      "result": {
+        "choice": "LATE",
+        "citations": [
+          "b"
+        ]
+      },
+      "choice_correct": false,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": false,
+      "attempts": [
+        {
+          "input_tokens": 175,
+          "output_tokens": 18,
+          "wall_ns": 436500695
+        }
+      ],
+      "decision_ns": 436507330,
+      "verification_ns": 1119
+    },
+    {
+      "variant": "commentary",
+      "case": "conflicting-authority",
+      "kind": "conflict",
+      "strategy": "adaptive",
+      "result": {
+        "choice": "REVIEW",
+        "citations": [
+          "a",
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": true,
+      "verified": true,
+      "escalated": true,
+      "attempts": [
+        {
+          "input_tokens": 185,
+          "output_tokens": 21,
+          "wall_ns": 485307728
+        }
+      ],
+      "decision_ns": 485314946,
+      "verification_ns": 1079
+    },
+    {
+      "variant": "control",
+      "case": "conflicting-authority",
+      "kind": "conflict",
+      "strategy": "multi_agent",
+      "result": {
+        "choice": "REVIEW",
+        "citations": [
+          "a",
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": true,
+      "verified": true,
+      "escalated": true,
+      "attempts": [
+        {
+          "input_tokens": 138,
+          "output_tokens": 17,
+          "wall_ns": 396218948
+        },
+        {
+          "input_tokens": 147,
+          "output_tokens": 17,
+          "wall_ns": 391009939
+        },
+        {
+          "input_tokens": 205,
+          "output_tokens": 41,
+          "wall_ns": 932507293
+        }
+      ],
+      "decision_ns": 1719760015,
+      "verification_ns": 1349
+    },
+    {
+      "variant": "commentary",
+      "case": "conflicting-authority",
+      "kind": "conflict",
+      "strategy": "multi_agent",
+      "result": {
+        "choice": "REVIEW",
+        "citations": [
+          "a",
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": true,
+      "verified": true,
+      "escalated": true,
+      "attempts": [
+        {
+          "input_tokens": 148,
+          "output_tokens": 17,
+          "wall_ns": 388086508
+        },
+        {
+          "input_tokens": 147,
+          "output_tokens": 17,
+          "wall_ns": 394512332
+        },
+        {
+          "input_tokens": 215,
+          "output_tokens": 40,
+          "wall_ns": 929008869
+        }
+      ],
+      "decision_ns": 1711630564,
+      "verification_ns": 1024
+    },
+    {
+      "variant": "control",
+      "case": "conflicting-authority",
+      "kind": "conflict",
+      "strategy": "deterministic",
+      "result": {
+        "choice": "REVIEW",
+        "citations": []
+      },
+      "choice_correct": true,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": true,
+      "attempts": [],
+      "decision_ns": 1378,
+      "verification_ns": 816
+    },
+    {
+      "variant": "commentary",
+      "case": "conflicting-authority",
+      "kind": "conflict",
+      "strategy": "deterministic",
+      "result": {
+        "choice": "REVIEW",
+        "citations": []
+      },
+      "choice_correct": true,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": true,
+      "attempts": [],
+      "decision_ns": 322,
+      "verification_ns": 359
+    },
+    {
+      "variant": "control",
+      "case": "conflicting-authority",
+      "kind": "conflict",
+      "strategy": "direct",
+      "result": {
+        "choice": "LATE",
+        "citations": [
+          "b"
+        ]
+      },
+      "choice_correct": false,
+      "citations_exact": false,
+      "verified": false,
+      "escalated": false,
+      "attempts": [
+        {
+          "input_tokens": 175,
+          "output_tokens": 18,
+          "wall_ns": 411712806
+        }
+      ],
+      "decision_ns": 411718442,
+      "verification_ns": 1250
+    },
+    {
+      "variant": "commentary",
+      "case": "conflicting-authority",
+      "kind": "conflict",
+      "strategy": "direct",
+      "result": {
+        "choice": "REVIEW",
+        "citations": [
+          "a",
+          "b"
+        ]
+      },
+      "choice_correct": true,
+      "citations_exact": true,
+      "verified": true,
+      "escalated": true,
+      "attempts": [
+        {
+          "input_tokens": 185,
+          "output_tokens": 21,
+          "wall_ns": 494595685
+        }
+      ],
+      "decision_ns": 494603986,
+      "verification_ns": 1388
+    }
+  ]
+}

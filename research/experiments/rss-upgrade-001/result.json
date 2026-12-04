@@ -1,0 +1,50 @@
+{
+  "scope": "single live official RSS read in isolated state, existing approved source only",
+  "status": "BASELINE",
+  "coverage": [
+    {
+      "observed_at": "2026-12-04T10:27:42Z",
+      "reason": null,
+      "source": "arxiv_ai_titles",
+      "status": "ok"
+    }
+  ],
+  "finding_count": 5,
+  "evidence_count": 1038,
+  "findings": [
+    {
+      "evidence_id": "arxiv_ai_titles/paper_4513318d8bdb0068a9481b58",
+      "text": "Risk-Aware Decision-Making in LLM Agents: Evaluating Abstention, Verification, and Evidence Freshness"
+    },
+    {
+      "evidence_id": "arxiv_ai_titles/paper_10822a73b3e4e62e9e4e6d0a",
+      "text": "CMU-Drive: Cooperative Multi-agent Unified Driving with Reasoning"
+    },
+    {
+      "evidence_id": "arxiv_ai_titles/paper_3caa31d47d5a458d6149c285",
+      "text": "ShatterNet: Progress-Dependent Parameter Sharing for Multi-Agent Reinforcement Learning"
+    },
+    {
+      "evidence_id": "arxiv_ai_titles/paper_4b630b76f944b7ea5ab56c5f",
+      "text": "ErosionBench: Probing Alignment Decay in Enterprise Multi-Agent Systems"
+    },
+    {
+      "evidence_id": "arxiv_ai_titles/paper_50104793b26bc457f6d5473a",
+      "text": "Rethinking Retrieval-Augmented Generation for Medicine: A Large-Scale, Systematic Expert Evaluation and Practical Insights"
+    }
+  ],
+  "metrics": {
+    "attempt_span_seconds": 3,
+    "task_attempts": 3,
+    "retries": 0,
+    "unsuccessful_attempts": 0,
+    "model_reservations": 0,
+    "model_reservations_with_usage": 0,
+    "known_input_tokens": 0,
+    "known_output_tokens": 0,
+    "verification_state": "BASELINE",
+    "completion_state": "BASELINE",
+    "current_review_decisions": 0,
+    "grouped_duplicate_notifications": 0
+  }
+}

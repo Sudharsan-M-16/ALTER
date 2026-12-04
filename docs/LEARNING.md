@@ -1,5 +1,7 @@
 # Engineering apprenticeship
 
+The [reliability and security interview lab](../learning/reliability-and-security.md) maps architecture concepts to real files, experiments and explanation questions.
+
 Use the labs in order while development proceeds. Keep your own attempt, a failure you reproduced, and an explanation in your own words. Human mastery is unassessed until you demonstrate it.
 
 | Lab | Read and trace | Independent result |
